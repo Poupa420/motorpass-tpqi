@@ -1,6 +1,6 @@
 # MotorPass / TPQI: low-cost test bench and motor records for rewound single-phase motors
 
-This is a final-year Mechanical Engineering capstone (ENGI401, Cyprus International University), built with **HASTEKNİK BOBİNAJ**, a pump-motor rewinding workshop in North Cyprus.
+This is a final-year Mechanical Engineering capstone (Cyprus International University), built with **HASTEKNİK BOBİNAJ**, a pump-motor rewinding workshop in North Cyprus.
 
 It has two parts:
 - **TPQI test bench software:** a PyQt6 desktop program that drives a low-cost multi-sensor bench and runs a fixed, fully logged test procedure on rewound single-phase pump motors (0.37–3 kW, 230 V). The motors run **uncoupled**.
