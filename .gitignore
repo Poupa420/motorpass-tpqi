@@ -1,0 +1,28 @@
+# Added by code-review-graph
+.code-review-graph/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Local machine + IDE
+.claude/
+.mcp.json
+
+
+# Mutation testing
+.mutmut-cache
+.coverage
+mutants/
+app.svg
+
+# Overnight audit tool caches (graph rebuilt by `graphify update .`)
+.serena/
+graphify-out/
+
+# D-183: court skill writes .court/ in the CWD
+.court/
+.playwright-mcp/
+*.bak_2026-11-18

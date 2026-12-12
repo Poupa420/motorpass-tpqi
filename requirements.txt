@@ -1,0 +1,25 @@
+# --- Runtime: GUI + serial + plotting (existing) ---
+PyQt6>=6.6                # Desktop app framework (app/ui/*)
+pyqtgraph>=0.13           # Live strip charts on TestScreen
+matplotlib==3.11.0        # Report figures (PART P) + sweep scatter+CI (H5). Headless: set MPLBACKEND=Agg / matplotlib.use("Agg")
+pyserial>=3.5             # Arduino Mega serial I/O (app/serial_io.py)
+
+# --- Numerics / analysis stack (PART A–J) ---
+numpy==2.5.1              # Vibration metrics (PART C), FFT bursts (C6)
+scipy==1.18.1             # curve_fit exp thermal (D4); stats.kendalltau (PART I); signal filtering (C7)
+pandas==3.0.5             # Historical replay + timing reconstruction (PART J); raw CSV profiling
+pint==0.25.3              # Dimensional verification of every equation (PART A, check 1)
+sympy==1.14.0             # Symbolic re-derivation of P=m·c·ΔT∞/τ and GUM propagation (PART A, check 3)
+uncertainties==3.2.3      # Cross-check of hand-rolled GUM propagation (PART A, check 3)
+statsmodels==0.15.0       # OLS with proper SE + CIs for no-load sweep (H2)
+pandera==0.34.1           # CSV schema validation in scripts/session_audit.py (D-115/D-117)
+
+# --- Dev/test/build ---
+pytest>=7.4               # Test runner
+pytest-qt==4.5.0          # App startup smoke test (Q3)
+pytest-cov==7.1.0         # Coverage measurement for new modules
+pyinstaller>=6.3          # Windows one-file build (build_exe.spec)
+pre-commit==4.7.0         # ruff + mypy + fast pytest on every commit (.pre-commit-config.yaml, D-115)
+segno==1.6.6
+zxing-cpp==3.2.0
+reportlab==5.1.3

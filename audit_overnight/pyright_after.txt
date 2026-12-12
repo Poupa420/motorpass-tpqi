@@ -1,0 +1,29 @@
+/home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/equation_register.py
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/equation_register.py:343:18 - error: Operator "-" not supported for "None" (reportOptionalOperand)
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/equation_register.py:345:19 - error: Operator "-" not supported for "None" (reportOptionalOperand)
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/equation_register.py:769:19 - error: Operator "-" not supported for "None" (reportOptionalOperand)
+/home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/main.py
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/main.py:166:26 - error: "showMessage" is not a known attribute of "None" (reportOptionalMemberAccess)
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/main.py:571:38 - error: "showMessage" is not a known attribute of "None" (reportOptionalMemberAccess)
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/main.py:592:30 - error: "showMessage" is not a known attribute of "None" (reportOptionalMemberAccess)
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/main.py:596:30 - error: "showMessage" is not a known attribute of "None" (reportOptionalMemberAccess)
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/main.py:599:30 - error: "showMessage" is not a known attribute of "None" (reportOptionalMemberAccess)
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/main.py:603:30 - error: "showMessage" is not a known attribute of "None" (reportOptionalMemberAccess)
+/home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/noload_sweep.py
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/noload_sweep.py:182:18 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/noload_sweep.py:182:45 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+/home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/thermal_dynamics.py
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/thermal_dynamics.py:246:16 - error: Operator "-" not supported for "None" (reportOptionalOperand)
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/thermal_dynamics.py:247:16 - error: Operator "-" not supported for "None" (reportOptionalOperand)
+/home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/ui/noload_sweep_wizard.py
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/ui/noload_sweep_wizard.py:232:30 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/ui/noload_sweep_wizard.py:232:57 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/ui/noload_sweep_wizard.py:234:30 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/ui/noload_sweep_wizard.py:234:53 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+/home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/vibration_metrics.py
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/vibration_metrics.py:272:12 - error: Operator ">" not supported for "None" (reportOptionalOperand)
+  /home/alpha/Claude/Projects/CAPSTONE & CAREER/engi401_tpqi/app/vibration_metrics.py:274:12 - error: Operator ">" not supported for "None" (reportOptionalOperand)
+19 errors, 0 warnings, 0 informations
+WARNING: there is a new pyright version available (v1.1.411 -> v1.1.414).
+Please install the new version or set PYRIGHT_PYTHON_FORCE_VERSION to `latest`
+

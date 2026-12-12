@@ -1,0 +1,124 @@
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = [
+    "E501",   # line too long — handled by formatter, not lint
+    "E741",   # ambiguous variable names (l, I, O) — physics code uses I_NL etc.
+    "W291",   # trailing whitespace
+    "E701",   # multiple statements on one line (colon) — codebase style
+    "E702",   # multiple statements on one line (semicolon) — codebase style
+    "E402",   # module-level import not at top — config.py uses conditional imports
+]
+exclude = ["firmware/**", ".venv/**", "build_exe.spec"]
+
+[tool.pyright]
+include = ["app"]
+exclude = ["app/ui/test_screen.py", ".venv"]
+pythonVersion = "3.10"
+typeCheckingMode = "basic"
+reportMissingImports = false
+reportMissingModuleSource = false
+reportPrivateUsage = false
+reportUnknownVariableType = false
+reportUnknownMemberType = false
+reportUnknownArgumentType = false
+reportUnknownParameterType = false
+reportUnknownLambdaType = false
+# pint / pyright false positives — pint uses dynamic __getattr__ that
+# pyright's stubs don't model (Unit.to / Unit.magnitude / Unit.units
+# are all runtime-valid). Silence the noise so real diagnostics
+# aren't buried.
+reportAttributeAccessIssue = "none"
+reportOperatorIssue = "none"
+reportCallIssue = "none"
+reportArgumentType = "none"
+
+[tool.mutmut]
+source_paths = [
+    "app/__init__.py",
+    "app/abort_reconstruction.py",
+    "app/bayes_diagnostics.py",
+    "app/burst_analysis.py",
+    "app/calibration.py",
+    "app/certification_gate.py",
+    "app/config.py",
+    "app/corrections.py",
+    "app/cross_validation.py",
+    "app/cycling_test.py",
+    "app/data_integrity.py",
+    "app/diagnostics.py",
+    "app/equation_register.py",
+    "app/equation_summary_page.py",
+    "app/fft_vibration.py",
+    "app/heating_reference.py",
+    "app/historical_replay.py",
+    "app/inspection.py",
+    "app/inspection_crosscheck.py",
+    "app/installation_test.py",
+    "app/logging_setup.py",
+    "app/methodology.py",
+    "app/ml_readiness.py",
+    "app/motor_class_lookups.py",
+    "app/noload_sweep.py",
+    "app/partial_test.py",
+    "app/pi_test.py",
+    "app/power_analysis.py",
+    "app/pump_condition.py",
+    "app/raw_logger.py",
+    "app/relay_control.py",
+    "app/residential_impact.py",
+    "app/serial_io.py",
+    "app/session_cache.py",
+    "app/state_machine.py",
+    "app/storage.py",
+    "app/sub_b_efficiency.py",
+    "app/sub_study_d.py",
+    "app/thermal_attribution.py",
+    "app/thermal_correction.py",
+    "app/thermal_dynamics.py",
+    "app/thermal_gate.py",
+    "app/thermal_probes.py",
+    "app/tpqi.py",
+    "app/uncertainty.py",
+    "app/validator.py",
+    "app/vibration_metrics.py",
+]
+pytest_add_cli_args_test_selection = [
+    "tests/",
+    "--ignore=tests/test_against_real_motors.py",
+    "--ignore=tests/test_equation_chain.py",
+    "--ignore=tests/test_cooling_wizard.py",
+    "--ignore=tests/test_inspection_dialog.py",
+    "--ignore=tests/test_noload_sweep_wizard.py",
+    "--ignore=tests/test_partG_d51_d55.py",
+    "--ignore=tests/test_liveness_bar.py",
+    "--ignore=tests/test_ui_dryrun_qt.py",
+    "--ignore=tests/test_dry_run_pipeline.py",
+    "--ignore=tests/test_contracts_vs_hardware.py",
+    "--ignore=tests/test_differential_sympy.py",
+    "--ignore=tests/test_props_tpqi.py",
+    "--ignore=tests/test_stateful_engine.py",
+    "-q",
+    "-x",
+    "--no-header",
+    # D-113 Block 1b: pytest-timeout global cap. Prevents mutmut
+    # timeout column from being polluted by tests that are just slow
+    # under a mutation (as opposed to genuinely infinite-loop hangs).
+    "--timeout=30",
+    "--timeout-method=thread",
+]
+
+[tool.pytest.ini_options]
+# D-113 Block 1b: pytest-timeout global cap for all normal test runs
+# too. If a test doesn't finish in 30 s it's either infinite-loop
+# hanging OR the whole suite is unbearably slow — either way, fail.
+timeout = 30
+# D-121: never start Xvfb. Qt runs offscreen (R11; tests/conftest.py sets the
+# default). pytest-xvfb orphaned one Xvfb per forked mutmut child and new
+# Xvfb starts then blocked forever, hanging every later test run.
+addopts = "-p no:xvfb"
+testpaths = ["tests"]
+timeout_method = "thread"

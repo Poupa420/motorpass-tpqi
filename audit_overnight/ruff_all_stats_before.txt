@@ -1,0 +1,120 @@
+warning: `incorrect-blank-line-before-class` (D203) and `no-blank-line-before-class` (D211) are incompatible. Ignoring `incorrect-blank-line-before-class`.
+warning: `multi-line-summary-first-line` (D212) and `multi-line-summary-second-line` (D213) are incompatible. Ignoring `multi-line-summary-second-line`.
+409	E702   	[ ] multiple-statements-on-one-line-semicolon
+209	PLR2004	[ ] magic-value-comparison
+158	E701   	[ ] multiple-statements-on-one-line-colon
+156	N806   	[ ] non-lowercase-variable-in-function
+152	RUF001 	[ ] ambiguous-unicode-character-string
+146	PLC0415	[ ] import-outside-top-level
+145	D102   	[ ] undocumented-public-method
+141	D205   	[ ] missing-blank-line-after-summary
+135	E501   	[ ] line-too-long
+133	ANN001 	[ ] missing-type-function-argument
+127	UP045  	[*] non-pep604-annotation-optional
+125	RUF003 	[ ] ambiguous-unicode-character-comment
+122	D209   	[*] new-line-after-last-paragraph
+119	ANN202 	[ ] missing-return-type-private-function
+108	TID252 	[ ] relative-imports
+ 78	BLE001 	[ ] blind-except
+ 73	RUF002 	[ ] ambiguous-unicode-character-docstring
+ 68	D103   	[ ] undocumented-public-function
+ 66	CPY001 	[ ] missing-copyright-notice
+ 59	T201   	[ ] print
+ 57	D101   	[ ] undocumented-public-class
+ 43	N802   	[ ] invalid-function-name
+ 39	S110   	[ ] try-except-pass
+ 37	ANN204 	[ ] missing-return-type-special-method
+ 35	C901   	[ ] complex-structure
+ 33	TRY003 	[ ] raise-vanilla-args
+ 32	S101   	[ ] assert
+ 31	N803   	[ ] invalid-argument-name
+ 29	D204   	[*] incorrect-blank-line-after-class
+ 29	PLR0915	[ ] too-many-statements
+ 27	SIM105 	[ ] suppressible-exception
+ 26	SLF001 	[ ] private-member-access
+ 26	D107   	[ ] undocumented-public-init
+ 25	FBT001 	[ ] boolean-type-hint-positional-argument
+ 23	D401   	[ ] non-imperative-mood
+ 22	FBT003 	[ ] boolean-positional-value-in-call
+ 21	G004   	[ ] logging-f-string
+ 21	ANN201 	[ ] missing-return-type-undocumented-public-function
+ 20	EM101  	[ ] raw-string-in-exception
+ 19	COM812 	[*] missing-trailing-comma
+ 18	PLR0913	[ ] too-many-arguments
+ 18	PLR0917	[ ] too-many-positional-arguments
+ 17	N815   	[ ] mixed-case-variable-in-class-scope
+ 16	FBT002 	[ ] boolean-default-value-positional-argument
+ 16	PLR0912	[ ] too-many-branches
+ 14	ERA001 	[ ] commented-out-code
+ 14	B023   	[ ] function-uses-loop-variable
+ 13	EM102  	[ ] f-string-in-exception
+ 12	ISC004 	[ ] implicit-string-concatenation-in-collection-literal
+ 11	N814   	[ ] camelcase-imported-as-constant
+ 10	PERF401	[ ] manual-list-comprehension
+ 10	D413   	[*] missing-blank-line-after-last-section
+ 10	D105   	[ ] undocumented-magic-method
+  9	UP035  	[*] deprecated-import
+  8	PERF203	[ ] try-except-in-loop
+  8	TC001  	[ ] typing-only-first-party-import
+  8	B905   	[ ] zip-without-explicit-strict
+  7	E741   	[ ] ambiguous-variable-name
+  7	DTZ005 	[ ] call-datetime-now-without-tzinfo
+  7	PLR0124	[ ] comparison-with-itself
+  7	D400   	[ ] missing-trailing-period
+  7	B010   	[*] set-attr-with-constant
+  7	PLR0911	[ ] too-many-return-statements
+  5	SIM102 	[ ] collapsible-if
+  5	SIM108 	[ ] if-else-block-instead-of-if-exp
+  5	PT018  	[ ] pytest-composite-assertion
+  4	INP001 	[ ] implicit-namespace-package
+  4	D415   	[ ] missing-terminal-punctuation
+  4	ANN002 	[ ] missing-type-args
+  4	N816   	[ ] mixed-case-variable-in-global-scope
+  4	TRY300 	[ ] try-consider-else
+  4	I001   	[*] unsorted-imports
+  4	ARG001 	[ ] unused-function-argument
+  4	ARG005 	[ ] unused-lambda-argument
+  3	PLR5501	[*] collapsible-else-if
+  3	UP037  	[*] quoted-annotation
+  3	S112   	[ ] try-except-continue
+  3	ARG002 	[ ] unused-method-argument
+  2	PTH123 	[ ] builtin-open
+  2	RUF005 	[ ] collection-literal-concatenation
+  2	D301   	[ ] escape-sequence-in-docstring
+  2	D403   	[*] first-word-uncapitalized
+  2	RUF012 	[ ] mutable-class-default
+  2	SIM201 	[ ] negate-equal-op
+  2	NPY002 	[ ] numpy-legacy-random
+  2	S607   	[ ] start-process-with-partial-path
+  2	D417   	[ ] undocumented-param
+  2	F401   	[*] unused-import
+  2	RUF059 	[ ] unused-unpacked-variable
+  1	Q000   	[*] bad-quotes-inline-string
+  1	A001   	[ ] builtin-variable-shadowing
+  1	DTZ011 	[ ] call-date-today
+  1	PLC0206	[ ] dict-index-missing-items
+  1	PLW0603	[ ] global-statement
+  1	PLR1730	[*] if-stmt-min-max
+  1	SIM114 	[*] if-with-same-arms
+  1	RUF013 	[ ] implicit-optional
+  1	LOG004 	[ ] log-exception-outside-except-handler
+  1	N812   	[ ] lowercase-imported-as-non-lowercase
+  1	PERF402	[ ] manual-list-copy
+  1	PLC0207	[*] missing-maxsplit-arg
+  1	ANN205 	[ ] missing-return-type-static-method
+  1	ANN003 	[ ] missing-type-kwargs
+  1	E402   	[ ] module-import-not-at-top-of-file
+  1	ISC002 	[ ] multi-line-implicit-string-concatenation
+  1	D212   	[*] multi-line-summary-first-line
+  1	PIE810 	[ ] multiple-starts-ends-with
+  1	PTH105 	[ ] os-replace
+  1	PTH108 	[ ] os-unlink
+  1	PYI041 	[*] redundant-numeric-union
+  1	TC003  	[ ] typing-only-standard-library-import
+  1	RET504 	[ ] unnecessary-assign
+  1	C416   	[ ] unnecessary-comprehension
+  1	PLW0108	[ ] unnecessary-lambda
+  1	PLR1736	[*] unnecessary-list-index-lookup
+  1	B007   	[ ] unused-loop-control-variable
+Found 3686 errors.
+[*] 344 fixable with the `--fix` option (411 hidden fixes can be enabled with the `--unsafe-fixes` option).

@@ -1,0 +1,840 @@
+Run started:2026-10-23 22:45:25.745628+00:00
+
+Test results:
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/bayes_diagnostics.py:53:0
+52	}
+53	assert abs(sum(PRIORS.values()) - 1.0) < 1e-6, "priors must sum to 1"
+54	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/bayes_diagnostics.py:218:4
+217	    # downweighted; air_gap + worn_bearings should dominate.
+218	    assert top in ("air_gap_eccentricity", "worn_bearings", "rotor_imbalance"), top
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/burst_analysis.py:188:4
+187	    print(r.dominant_verdict)
+188	    assert "misalignment" in r.dominant_verdict
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/cross_validation.py:174:4
+173	                        r_hot_ohm=2.5, p_fw_from_sweep_w=60.0)
+174	    assert d.balances_within is True, d
+175	    print(d.verdict)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/cross_validation.py:178:4
+177	    k = rank_correlation([1, 2, 3, 4, 5], [10, 20, 30, 40, 50])
+178	    assert k.tau is not None and abs(k.tau - 1.0) < 1e-9, k
+179	    print(f"Kendall τ-b (perfect concordance) = {k.tau}, p = {k.p_value:.4f}")
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/cross_validation.py:182:4
+181	    k_no = rank_correlation([1, 2, 3], [10, 20, 30])
+182	    assert k_no.refused is True
+183	    print(f"Refused on n=3: {k_no.refused_reason}")
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/fft_vibration.py:208:4
+207	    r = analyse_vibration(signal, fs, f_r)
+208	    assert any(m["fault"] == "BPFO" for m in r.matched_faults), r
+209	    print(f"BPFO detected at {r.matched_faults}")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/logging_setup.py:81:8
+80	                f.write(f"\n{'='*72}\n[{ts}]  UNCAUGHT EXCEPTION\n{'='*72}\n{body}\n")
+81	        except Exception:
+82	            pass
+83	        # Also log via the standard logger so it appears in app.log
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/logging_setup.py:105:4
+104	        qInstallMessageHandler(qt_msg_hook)
+105	    except Exception:
+106	        pass
+107	
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: app/logging_setup.py:135:4
+134	    import shutil
+135	    import subprocess
+136	    from datetime import datetime
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: app/logging_setup.py:152:18
+151	        try:
+152	            out = subprocess.check_output(
+153	                ["chronyc", "tracking"], text=True, timeout=3)
+154	            result["raw"] = out
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: app/logging_setup.py:152:18
+151	        try:
+152	            out = subprocess.check_output(
+153	                ["chronyc", "tracking"], text=True, timeout=3)
+154	            result["raw"] = out
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/logging_setup.py:166:8
+165	            return result
+166	        except Exception:
+167	            pass
+168	
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: app/logging_setup.py:172:18
+171	        try:
+172	            out = subprocess.check_output(
+173	                ["timedatectl", "status"], text=True, timeout=3)
+174	            result["raw"] = out
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: app/logging_setup.py:172:18
+171	        try:
+172	            out = subprocess.check_output(
+173	                ["timedatectl", "status"], text=True, timeout=3)
+174	            result["raw"] = out
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/logging_setup.py:181:8
+180	            return result
+181	        except Exception:
+182	            pass
+183	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/main.py:347:8
+346	                    p_in = float(p_meas)
+347	        except Exception:
+348	            pass
+349	        # Daily raw CSVs the RawLogger writes
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/main.py:402:8
+401	                "R_meas_ohm") or r_hot)
+402	        except Exception:
+403	            pass
+404	        wiz = NoLoadSweepWizard(
+
+--------------------------------------------------
+>> Issue: [B112:try_except_continue] Try, Except, Continue detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b112_try_except_continue.html
+   Location: app/main.py:428:12
+427	                summ = _json.loads((m / "summary.json").read_text())
+428	            except Exception:
+429	                continue
+430	            tpqi_val = summ.get("tpqi", {}).get("tpqi")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/main.py:1049:12
+1048	            try: self.s_test._e_stop()  # type: ignore[union-attr]
+1049	            except Exception: pass
+1050	        else:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/main.py:1065:8
+1064	            self._pump.stop()
+1065	        except Exception:
+1066	            pass
+1067	        try:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/main.py:1070:8
+1069	            self.relays.all_off()
+1070	        except Exception:
+1071	            pass
+1072	        try:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/main.py:1074:8
+1073	            self.backend.stop()
+1074	        except Exception:
+1075	            pass
+1076	        try:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/main.py:1078:8
+1077	            self.raw.close()
+1078	        except Exception:
+1079	            pass
+1080	        super().closeEvent(ev)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/noload_sweep.py:178:4
+177	    r = fit_sweep(Vs, Is, P_meas, R_hot)
+178	    assert not r.refused
+179	    assert abs((r.intercept_w or 0) - 25.0) < 5.0, r
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/noload_sweep.py:179:4
+178	    assert not r.refused
+179	    assert abs((r.intercept_w or 0) - 25.0) < 5.0, r
+180	    assert abs((r.slope_w_per_v2 or 0) - 0.003) < 0.001, r
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/noload_sweep.py:180:4
+179	    assert abs((r.intercept_w or 0) - 25.0) < 5.0, r
+180	    assert abs((r.slope_w_per_v2 or 0) - 0.003) < 0.001, r
+181	    print(f"H self-check OK: intercept = {r.intercept_w:.2f} W  "
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/noload_sweep.py:187:4
+186	    r_short = fit_sweep([230.0, 220.0], [3.0, 3.0], [45.0, 42.0], 2.0)
+187	    assert r_short.refused and "need at least" in r_short.refused_reason
+188	    print(f"H refusal on 2 points: {r_short.refused_reason}")
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/noload_sweep.py:193:4
+192	                        [45, 46, 47, 48, 49], 2.0)
+193	    assert r_flat.refused and "flat" in r_flat.refused_reason
+194	    print(f"H refusal on flat sweep: {r_flat.refused_reason}")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/partial_test.py:161:8
+160	            vib_low = m.band_rms_low_g
+161	        except Exception:
+162	            pass
+163	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/pump_condition.py:192:4
+191	    r = compute_pump_condition(inp)
+192	    assert abs(r.shutoff_head_m - 2.2 * BAR_TO_M_WATER) < 1e-6
+193	    assert r.load_direction == "rises_with_flow"
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/pump_condition.py:193:4
+192	    assert abs(r.shutoff_head_m - 2.2 * BAR_TO_M_WATER) < 1e-6
+193	    assert r.load_direction == "rises_with_flow"
+194	    print(r.shutoff_verdict)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/pump_condition.py:197:4
+196	    # comma-decimal parse
+197	    assert abs(parse_decimal("2,2") - 2.2) < 1e-9
+198	    print("pump_condition self-check OK")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/raw_logger.py:92:12
+91	                fh.flush(); fh.close()  # type: ignore[union-attr]
+92	            except Exception:
+93	                pass
+94	        # gzip yesterday's files
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/raw_logger.py:164:12
+163	                fh.flush(); fh.close()  # type: ignore[union-attr]
+164	            except Exception:
+165	                pass
+166	        # Null out the writers so a late Qt-timer callback bails via the
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/serial_io.py:229:24
+228	                        try: self._ser.close()  # type: ignore[union-attr]
+229	                        except Exception: pass
+230	                        time.sleep(backoff)
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/session_cache.py:47:4
+46	        p.unlink(missing_ok=True)
+47	    except Exception:
+48	        pass
+49	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/session_cache.py:55:8
+54	            p.unlink()
+55	        except Exception:
+56	            pass
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/state_machine.py:167:8
+166	        try: self.on_energise()
+167	        except Exception: pass
+168	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/state_machine.py:172:8
+171	        try: self.on_de_energise()
+172	        except Exception: pass
+173	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/storage.py:245:8
+244	            self._log_fh.flush(); self._log_fh.close()
+245	        except Exception:
+246	            pass
+247	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/sub_study_d.py:274:4
+273	    # All three should give P ≈ 200 W; CV should be small
+274	    assert all(180 < cr["p_in_thermal_w"] < 220 for cr in r.cooling_runs), r
+275	    assert r.p_thermal_cv_pct is not None and r.p_thermal_cv_pct < 15.0
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/sub_study_d.py:275:4
+274	    assert all(180 < cr["p_in_thermal_w"] < 220 for cr in r.cooling_runs), r
+275	    assert r.p_thermal_cv_pct is not None and r.p_thermal_cv_pct < 15.0
+276	    assert r.mounting_ratio == 2.5 and "SENSITIVE" in r.mounting_verdict
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/sub_study_d.py:276:4
+275	    assert r.p_thermal_cv_pct is not None and r.p_thermal_cv_pct < 15.0
+276	    assert r.mounting_ratio == 2.5 and "SENSITIVE" in r.mounting_verdict
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/thermal_attribution.py:138:8
+137	        r = compute_attribution(*case)
+138	        assert r.sum_check < 1e-9, (case, r.sum_check)
+139	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/thermal_correction.py:107:4
+106	    t_w = estimate_winding_temp_c(80.0, 6.3, 2.4, 1.5)
+107	    assert 84 < t_w < 88, f"unexpected winding temp: {t_w}"
+108	    print(f"housing 80 °C → winding {t_w:.1f} °C for 1.5 kW at rated I")
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/thermal_dynamics.py:245:4
+244	    fit = fit_probe("T_cable", t, T)
+245	    assert fit.refused_reason is None, fit.refused_reason
+246	    assert abs(fit.dT_infty_c - dT_true) < 2.0, fit
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/thermal_dynamics.py:246:4
+245	    assert fit.refused_reason is None, fit.refused_reason
+246	    assert abs(fit.dT_infty_c - dT_true) < 2.0, fit
+247	    assert abs(fit.tau_s - tau_true) < 20.0, fit
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/thermal_dynamics.py:247:4
+246	    assert abs(fit.dT_infty_c - dT_true) < 2.0, fit
+247	    assert abs(fit.tau_s - tau_true) < 20.0, fit
+248	    print(f"fit: ΔT∞={fit.dT_infty_c:.2f} (true 60)  τ={fit.tau_s:.1f} (true 300)  R²={fit.r_squared:.3f}")
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/thermal_dynamics.py:253:4
+252	    fit_s = fit_probe("T_cable", t_short, T_short)
+253	    assert fit_s.refused_reason is not None, "short window should be refused"
+254	    print(f"short-window refused: {fit_s.refused_reason}")
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/ui/cooling_wizard.py:459:24
+458	                    def _f(name: str, default: float = float("nan")) -> float:
+459	                        assert header_map is not None
+460	                        i = header_map.get(name, -1)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/ui/cooling_wizard.py:509:20
+508	                try:
+509	                    assert header_map is not None
+510	                    def _f(name: str) -> float:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/ui/cooling_wizard.py:511:24
+510	                    def _f(name: str) -> float:
+511	                        assert header_map is not None
+512	                        i = header_map.get(name, -1)
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/nameplate.py:299:12
+298	                session_cache.save(self.base_dir, self.cache_key, self._cache_state())
+299	            except Exception:
+300	                pass
+301	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/ui/noload_sweep_wizard.py:271:20
+270	                try:
+271	                    assert header_map is not None
+272	                    def _f(name: str, dflt=float("nan")) -> float:
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/ui/noload_sweep_wizard.py:273:24
+272	                    def _f(name: str, dflt=float("nan")) -> float:
+273	                        assert header_map is not None
+274	                        i = header_map.get(name, -1)
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/review.py:135:12
+134	                self._diag_tab.set_motor(motor_id)
+135	            except Exception:
+136	                pass
+137	        # D-72: restore Mehmet grade if previously saved.
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/review.py:144:12
+143	                self._mehmet_lbl.setText(f"Mehmet grade: {v}")
+144	            except Exception:
+145	                pass
+146	        else:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/review.py:271:16
+270	                    tpqis.append(d.get("tpqi"))
+271	                except Exception:
+272	                    pass
+273	        ax = fig.add_subplot(111, facecolor="#181818")
+
+--------------------------------------------------
+>> Issue: [B112:try_except_continue] Try, Except, Continue detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b112_try_except_continue.html
+   Location: app/ui/review.py:300:12
+299	                             inp.get("PF_steady_state", inp.get("PF_coldstart"))])
+300	            except Exception:
+301	                continue
+302	        with open(path, "w", encoding="utf-8", newline="") as fh:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/test_screen.py:244:16
+243	                              d.get("inputs", {}).get("PF_coldstart"))
+244	                except Exception:
+245	                    pass
+246	            if pf_val is None:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/test_screen.py:511:24
+510	                            QMessageBox.warning(self, "Diagnostic finding", msg)
+511	                        except Exception:
+512	                            pass
+513	            except Exception as e:
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/test_screen.py:536:12
+535	                            f"S_PF={ctx.tpqi.s_pf if ctx.tpqi else '—'}.\n")
+536	            except Exception:
+537	                pass
+538	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/test_screen.py:1632:8
+1631	                        p_no_load = ps[len(ps) // 2]
+1632	        except Exception:
+1633	            pass
+1634	        report = analyse_loaded(v_v=v_med, i_a=i_med, pf=pf_med,
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/test_screen.py:1720:12
+1719	            try: self.relays.motor_energise()
+1720	            except Exception: pass
+1721	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/test_screen.py:1726:12
+1725	            try: self.relays.motor_deenergise()
+1726	            except Exception: pass
+1727	
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/test_screen.py:1736:12
+1735	                return json.loads(p.read_text(encoding="utf-8"))
+1736	            except Exception:
+1737	                pass
+1738	        return {"source": "unknown", "synced": None}
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/test_screen.py:2088:12
+2087	            try: self.relays.all_off()
+2088	            except Exception: pass
+2089	        # Then flush every buffer we know about — never silently lose data on
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/test_screen.py:2097:12
+2096	            try: self._flush_rows(name, rows)
+2097	            except Exception: pass
+2098	        # Installation-test data (Sub-D) needs its own summary flush
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/test_screen.py:2106:12
+2105	                }, allow_overwrite=True)
+2106	            except Exception: pass
+2107	        self.mf.log("EMERGENCY STOP triggered — motor flagged interrupted")
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/welcome.py:199:12
+198	                elif band == "HIGH": high += 1
+199	            except Exception:
+200	                pass
+201	            # PI
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/welcome.py:207:12
+206	                    n_pi += 1; sum_pi += pi
+207	            except Exception: pass
+208	            # Cycling
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/welcome.py:214:12
+213	                    n_cyc += 1; sum_drift += drift
+214	            except Exception: pass
+215	            # Sub-B efficiency
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/welcome.py:221:12
+220	                    n_subb += 1; sum_eta += eta
+221	            except Exception: pass
+222	            # Expert
+
+--------------------------------------------------
+>> Issue: [B112:try_except_continue] Try, Except, Continue detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b112_try_except_continue.html
+   Location: app/ui/welcome.py:261:16
+260	                        n_sprint += 1
+261	                except Exception:
+262	                    continue
+263	            self._sprint_lbl.setText(
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: app/ui/welcome.py:267:8
+266	                f"·   Kanban WIP limit {methodology.WIP_LIMIT}")
+267	        except Exception:
+268	            pass
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/vibration_metrics.py:270:4
+269	    # RMS of 0.5 sin + 0.1 sin at different freqs = sqrt(0.5²/2 + 0.1²/2) ≈ 0.36
+270	    assert 0.30 < m.broadband_rms_g < 0.40, m
+271	    # Low band (0.5-5 Hz) picks up the 3 Hz component
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/vibration_metrics.py:272:4
+271	    # Low band (0.5-5 Hz) picks up the 3 Hz component
+272	    assert m.band_rms_low_g > 0.25
+273	    # Mid band (5-20 Hz) picks up the 15 Hz component
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: app/vibration_metrics.py:274:4
+273	    # Mid band (5-20 Hz) picks up the 15 Hz component
+274	    assert m.band_rms_mid_g > 0.05
+275	    print(f"broadband RMS = {m.broadband_rms_g} g, crest = {m.crest_factor}, "
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 17629
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 79
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 79
+Files skipped (0):

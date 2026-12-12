@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tpqi-motor-card-1",
+  "title": "MotorPass motor card (schema 1.x)",
+  "type": "object",
+  "required": ["schema", "schema_version", "card_revision", "motor_id", "identity", "baseline", "sessions"],
+  "properties": {
+    "schema": {"const": "tpqi-motor-card"},
+    "schema_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "card_revision": {"type": "integer", "minimum": 1},
+    "motor_id": {"type": "string", "pattern": "^TPQI-[0-9A-HJKMNP-TV-Z]{5}-[0-9A-HJKMNP-TV-Z]{5}-[0-9A-HJKMNP-TV-Z]$"},
+    "identity": {
+      "type": "object",
+      "required": ["registered", "registered_by_workshop"],
+      "properties": {
+        "manufacturer": {"type": ["string", "null"]},
+        "model": {"type": ["string", "null"]},
+        "serial": {"type": ["string", "null"]},
+        "nameplate": {"type": "object"},
+        "configuration": {"type": "object"},
+        "missing": {"type": "object"}
+      }
+    },
+    "baseline": {
+      "type": "object",
+      "required": ["status", "session_uuids"],
+      "properties": {"status": {"type": "string"}, "session_uuids": {"type": "array", "items": {"type": "string"}}}
+    },
+    "sessions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["session_id", "uuid", "date", "workshop", "conditions", "features", "hash", "prev_hash"],
+        "properties": {
+          "features": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["value", "unit"],
+              "properties": {"value": {"type": ["number", "null"]}, "u": {"type": ["number", "null"]},
+                             "unit": {"type": "string"}, "method": {"type": "string"}, "note": {"type": "string"}}
+            }
+          },
+          "hash": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          "prev_hash": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "aliases": {"type": "array"},
+    "body_sha256": {"type": "string"}
+  }
+}

@@ -1,0 +1,32 @@
+# D-115: runs on every `git commit`. All hooks use the project venv (R11):
+# no pre-commit-managed envs, nothing downloaded at commit time.
+# Ratchet: ruff/mypy only see the staged files, so pre-existing errors in a
+# file must be fixed the first time that file is touched.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff check (staged .py)
+        entry: .venv/bin/ruff check --force-exclude
+        language: system
+        types: [python]
+
+      - id: mypy
+        name: mypy (staged app/ files)
+        entry: .venv/bin/mypy --ignore-missing-imports --no-strict-optional --follow-imports=silent
+        language: system
+        types: [python]
+        files: ^app/
+
+      # Fast subset = the mutmut selection in pyproject.toml (single source;
+      # skips the 13 slow UI/hardware/replay files). ~650 tests, ~35 s.
+      - id: pytest-fast
+        name: pytest fast subset
+        entry: >-
+          env QT_QPA_PLATFORM=offscreen MPLBACKEND=Agg .venv/bin/python -c
+          "import subprocess, sys, tomllib;
+          a = tomllib.load(open('pyproject.toml', 'rb'))['tool']['mutmut']['pytest_add_cli_args_test_selection'];
+          sys.exit(subprocess.call([sys.executable, '-m', 'pytest', *a]))"
+        language: system
+        pass_filenames: false
+        always_run: true

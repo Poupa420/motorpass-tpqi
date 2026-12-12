@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ENGI401 TPQI — Wiring Guide (v5, real breadboard)</title>
+<style>
+  :root {
+    --bg:#0e0e0e; --panel:#171717; --line:#2a2a2a;
+    --text:#eee; --dim:#999; --muted:#666;
+    --v5:#d9534f;      /* red   — 5V   */
+    --v33:#ff8fa6;     /* pink  — 3.3V */
+    --gnd:#111;        /* black — GND  */
+    --sda:#f0ad4e;     /* orange — SDA */
+    --scl:#62b3ea;     /* blue   — SCL */
+    --int:#7d5ffb;     /* purple — INT */
+    --spi_so:#5cb85c;  /* green  — MISO */
+    --spi_sck:#a3a3f7; /* lavender — SCK */
+    --spi_cs:#ffc040;  /* amber  — CS  */
+    --serial:#40d0ff;  /* cyan   — UART */
+    --analog:#ffa270;  /* peach  — analog */
+    --data:#b1e04a;    /* lime   — DHT data */
+  }
+  html, body { background:var(--bg); color:var(--text); margin:0; padding:24px;
+               font-family:'Segoe UI',-apple-system,Roboto,sans-serif; line-height:1.5;}
+  h1 { color:#fff; font-size:26px; margin:0 0 4px 0;}
+  h2 { color:#f0ad4e; font-size:19px; margin:28px 0 10px 0;
+       border-bottom:1px solid var(--line); padding-bottom:5px;}
+  h3 { color:#8fbcff; font-size:14px; margin:14px 0 6px 0;}
+  p, li, td, th { color:#ddd; font-size:13px;}
+  .subtitle { color:var(--dim); font-size:13px; margin-bottom:16px;}
+  code { background:#000; color:#ffc040; padding:2px 6px; border-radius:3px;
+         font-family:Consolas,Menlo,monospace; font-size:12px;}
+  .legend { display:flex; flex-wrap:wrap; gap:6px 14px; padding:10px 14px;
+            background:var(--panel); border:1px solid var(--line);
+            border-radius:6px; margin:8px 0 20px 0; font-size:11px;}
+  .legend-item { display:flex; align-items:center; gap:5px;}
+  .swatch { width:22px; height:4px; border-radius:2px;}
+  .callout { background:#2a2416; border-left:4px solid var(--sda);
+             padding:10px 14px; margin:12px 0; border-radius:4px; font-size:13px;}
+  .callout.danger { background:#3a1414; border-left-color:#d9534f;}
+  .callout.danger b { color:#ff8080;}
+  table { width:100%; border-collapse:collapse; margin:8px 0 16px 0; font-size:12px;}
+  th, td { border:1px solid #2b2b2b; padding:6px 10px; text-align:left;}
+  th { background:#1c1c1c; color:#f0ad4e; font-size:11px; text-transform:uppercase;
+       letter-spacing:0.5px;}
+  tr:nth-child(even) td { background:#131313;}
+  .col-tag { display:inline-block; background:#0d3a5c; color:#8fbcff;
+             font-family:Consolas,Menlo,monospace; font-size:11px; font-weight:700;
+             padding:2px 6px; border-radius:3px; margin:0 2px;}
+  .schematic-wrap { background:#0a0a0a; border:1px solid var(--line);
+                     border-radius:6px; padding:8px; margin:14px 0 20px 0;
+                     overflow-x:auto;}
+  svg { display:block; width:100%; height:auto;}
+  ol.steps > li { margin-bottom:8px;}
+</style>
+</head>
+<body>
+<div style="border:3px solid #e53935;background:#2a0f0f;color:#fff;padding:14px 18px;margin:12px;font-size:15px;line-height:1.5">
+<b>CURRENT RIG — 2026-10-24 (this box overrides anything below it)</b><br>
+• <b>PZEM-004T: on its OWN USB cable to the laptop</b> (Prolific, 5V/GND/TX/RX fused to the cable) — <b>not</b> on D18/D19 any more (D-156; 0 % failed frames vs ~50 % via the Mega). Nothing of the PZEM's TTL side touches the Mega. Mains side unchanged: Wall → PZEM → SSR → Motor.<br>
+• <b>DHT22 removed</b> (D-155) — ambient = median of the three MAX6675s at the first start of each day.<br>
+• <b>MAX9814 microphone removed</b> (D-148 addendum).<br>
+• <b>CT turns: whatever the calibration records</b> (Toolbar → Calibration: unit, N loops, clamp position, ≥ 3 points; D-116). The "7 or 8 turns" below is historical.<br>
+• MAX6675 boards: shared SCK 52 / SO 50, CS 7 / 8 / 9 — each board's CS and SCK jumper must be firm; a bouncing CS gives bit-shifted readings, which firmware D163 rejects as NaN.
+</div>
+
+<h1>ENGI401 TPQI — Wiring Guide (v5, real breadboard)</h1>
+<p class="subtitle">
+  Everything you have on your desk goes onto <b>ONE MB-102 830-tie breadboard</b>.
+  Sensors plug in at specific columns (numbered below). Arduino jumpers land on the
+  same columns. No overlapping wires — every signal has its own routing lane.
+</p>
+
+<div class="legend">
+  <div class="legend-item"><div class="swatch" style="background:var(--v5);"></div>5 V (red)</div>
+  <div class="legend-item"><div class="swatch" style="background:var(--v33);"></div>3.3 V (pink)</div>
+  <div class="legend-item"><div class="swatch" style="background:var(--gnd);border:1px solid #555;"></div>GND (black)</div>
+  <div class="legend-item"><div class="swatch" style="background:var(--sda);"></div>I²C SDA</div>
+  <div class="legend-item"><div class="swatch" style="background:var(--scl);"></div>I²C SCL</div>
+  <div class="legend-item"><div class="swatch" style="background:var(--int);"></div>Interrupt (D2/D3)</div>
+  <div class="legend-item"><div class="swatch" style="background:var(--spi_so);"></div>SPI MISO</div>
+  <div class="legend-item"><div class="swatch" style="background:var(--spi_sck);"></div>SPI SCK</div>
+  <div class="legend-item"><div class="swatch" style="background:var(--spi_cs);"></div>SPI CS</div>
+  <div class="legend-item"><div class="swatch" style="background:var(--serial);"></div>UART Serial1</div>
+  <div class="legend-item"><div class="swatch" style="background:var(--analog);"></div>Analog A0</div>
+  <div class="legend-item"><div class="swatch" style="background:var(--data);"></div>DHT22 data</div>
+</div>
+
+<!-- ─────────────── 0 · Quick pin-assignment reference ─────────────── -->
+<h2>0 · Arduino pin assignment — quick reference</h2>
+<p>Cross-checked with the ProtoSupplies MEGA 2560 pinout style: every Arduino pin the rig actually uses, plus what's on the other end. Skim this before touching a wire and you can catch most mistakes in 20 seconds.</p>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+
+  <!-- Digital pins -->
+  <div>
+    <h3 style="margin-top:4px;">Digital pins in use</h3>
+    <table>
+      <thead><tr><th>Pin</th><th>→ To</th><th>Signal / function</th></tr></thead>
+      <tbody>
+        <tr><td><code>D2</code></td>  <td>A3144 Hall OUT</td>                 <td>Interrupt INT0 (RPM pulses)</td></tr>
+        <tr><td><code>D3</code></td>  <td>YF-S201 flow signal (Yellow)</td>   <td>Interrupt INT1 (flow pulses)</td></tr>
+        <tr><td><code>D6</code></td>  <td>DHT22 DATA</td>                     <td>Digital data — 10 kΩ pull-up to 5 V</td></tr>
+        <tr><td><code>D7</code></td>  <td>MAX6675 #1 CS</td>                  <td>SPI chip select — T1 DE</td></tr>
+        <tr><td><code>D8</code></td>  <td>MAX6675 #2 CS</td>                  <td>SPI chip select — T2 NDE</td></tr>
+        <tr><td><code>D9</code></td>  <td>MAX6675 #3 CS</td>                  <td>SPI chip select — T3 stator</td></tr>
+        <tr><td><code>D18</code></td> <td>PZEM RX (via cut cable)</td>        <td>UART Serial1 TX1 — crossed to PZEM RX</td></tr>
+        <tr><td><code>D19</code></td> <td>PZEM TX (via cut cable)</td>        <td>UART Serial1 RX1 — crossed to PZEM TX</td></tr>
+        <tr><td><code>D20</code></td> <td>MPU SDA + INA226 SDA</td>           <td>I²C bus SDA — 0x68 (MPU) + 0x40 (INA226)</td></tr>
+        <tr><td><code>D21</code></td> <td>MPU SCL + INA226 SCL</td>           <td>I²C bus SCL — same devices</td></tr>
+        <tr><td><code>D23</code></td> <td>5 V relay IN (via i24)</td>         <td>Software isolation of INA226 test circuit</td></tr>
+        <tr><td><code>D50</code></td> <td>MAX6675 SO — all 3, daisy</td>      <td>SPI MISO — shared</td></tr>
+        <tr><td><code>D52</code></td> <td>MAX6675 SCK — all 3, daisy</td>     <td>SPI clock — shared</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Analog + power -->
+  <div>
+    <h3 style="margin-top:4px;">Analog + power pins in use</h3>
+    <table>
+      <thead><tr><th>Pin</th><th>→ To</th><th>Signal / function</th></tr></thead>
+      <tbody>
+        <tr><td><code>A0</code></td>  <td>MAX9814 OUT</td>                   <td>Analog envelope (uncalibrated dB)</td></tr>
+        <tr><td><code>5V</code></td>  <td>Breadboard + rail + PZEM VCC (direct)</td> <td>Feeds every module VCC</td></tr>
+        <tr><td><code>GND</code></td> <td>Breadboard − rail + PZEM GND (direct)</td> <td>Common ground</td></tr>
+        <tr><td><code>3.3V</code></td><td>UNUSED</td>                        <td>Single MPU on 5 V via on-board LDO (D-17)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Not wired (Arduino pins free for future add-ons)</h3>
+    <p style="font-size:12px; color:#aaa;">
+      D0, D1 (USB serial — used by upload/monitor).
+      D4, D5, D10-D17, D22, D24-D49, D51, D53, A1-A15.
+      All fair game if you add a sensor later.
+    </p>
+  </div>
+</div>
+
+<div class="callout">
+  <b>Key wiring facts to remember:</b>
+  <ul style="margin:4px 0 0 20px; font-size:13px;">
+    <li>Every sensor <b>VCC → top + rail (5 V)</b>. Every sensor <b>GND → bottom − rail</b>. Those two rails are the electrical backbone — get them right first.</li>
+    <li>PZEM plugs <b>direct into the Arduino</b> — cut cable with 4 male pins. No breadboard step. <b>PZEM logic power (D-120): the PZEM's 5V comes from the Mega 5V pin, its GND is shared with the Mega GND, there is no USB-TTL adapter in the circuit, and there is never a second 5 V source (no USB wall adapter on the PZEM).</b></li>
+    <li>5 V relay <b>VCC + GND plug straight into the power rails</b>. Only its IN pin sits on the breadboard grid (i24).</li>
+    <li>MPU6050 is a <b>single unit</b> at 0x68 on the Support-A mount (D-17). Second module stays on the shelf.</li>
+    <li>Three MAX6675 modules <b>share SO (D50) and SCK (D52)</b> in a daisy chain — only CS differs (D7, D8, D9).</li>
+  </ul>
+</div>
+
+<!-- ─────────────── 1 · Sensor pin orders as PRINTED on the modules ─────────────── -->
+<h2>1 · Sensor pin orders (as printed on your modules)</h2>
+<p>Copied from the sensor images — left-to-right when the module is oriented text-up.</p>
+<table>
+  <thead><tr><th>Module</th><th>Pin order (left → right)</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td><b>PZEM-004T v3</b></td>
+        <td><code>5V</code> · <code>RX</code> · <code>TX</code> · <code>GND</code></td>
+        <td>Serial UART side. Cable was cut and terminated with male header pins — <b>plugs DIRECTLY into the Arduino</b>, not through the breadboard. Mains side stays on the CT loop, separate.</td></tr>
+    <tr><td><b>MPU6050 GY-521</b> (single unit — D-17)</td>
+        <td><code>VCC</code> · <code>GND</code> · <code>SCL</code> · <code>SDA</code>
+          · <code>XDA</code> · <code>XCL</code> · <code>AD0</code> · <code>INT</code></td>
+        <td>Only VCC/GND/SCL/SDA used. AD0 floats → default I²C address 0x68. Rig-leg MPU dropped per D-17; second module stays on the shelf as spare.</td></tr>
+    <tr><td><b>MAX6675</b></td>
+        <td><code>GND</code> · <code>VCC</code> · <code>SCK</code> · <code>CS</code> · <code>SO</code></td>
+        <td>Note GND is FIRST, VCC is second. Screw terminals T+ / T− on the other edge.</td></tr>
+    <tr><td><b>A3144 Hall</b></td>
+        <td><code>VCC</code> · <code>OUT</code> · <code>GND</code></td>
+        <td>OUT is open-collector. Shaft magnet triggers the pulse.</td></tr>
+    <tr><td><b>YF-S201 flow</b></td>
+        <td><code>Red</code> = 5V · <code>Yellow</code> = signal · <code>Black</code> = GND</td>
+        <td>3 loose wires (no header pins). Push them into the breadboard.</td></tr>
+    <tr><td><b>MAX9814 mic</b></td>
+        <td><code>AR</code> · <code>OUT</code> · <code>GAIN</code> · <code>VDD</code> · <code>GND</code></td>
+        <td>Per the silkscreen on the CMA-4544PF-W module: GAIN → VDD = 40 dB, GAIN → GND = 50 dB, GAIN floating = 60 dB. Wire GAIN → VDD (5V) for the least sensitive 40 dB setting — appropriate for a rewound motor at ~1 m. Output: 2 Vpp on 1.25 V DC bias. AR = attack/release, leave floating.</td></tr>
+    <tr><td><b>DHT22 module</b></td>
+        <td><code>VCC</code> · <code>DATA</code> · <code>GND</code></td>
+        <td>3-pin breakout (not the 4-pin bare chip). Needs 10 kΩ pull-up on DATA.</td></tr>
+    <tr><td><b>INA226 module</b> (Alkatronik, 8-pin variant)</td>
+        <td><code>VCC</code> · <code>GND</code> · <code>SDA</code> · <code>SCL</code>
+          · <code>ALE</code> · <code>USB</code> · <code>IN−</code> · <code>IN+</code></td>
+        <td>I²C @ 0x40. Built-in 100 mΩ shunt. <code>ALE</code> = alert output (unused, leave floating). <code>USB</code> = spare pad on the board (unused, leave floating). Current flows in on <code>IN+</code>, out on <code>IN−</code>.</td></tr>
+    <tr><td><b>5 V single-channel relay</b></td>
+        <td><code>VCC</code> · <code>GND</code> · <code>IN</code> · (screw terminals: <code>COM</code> · <code>NO</code> · <code>NC</code>)</td>
+        <td>Active-LOW input. IN → Arduino D23. Screw terminals in series with the INA226 VIN− lead — the relay isolates the test circuit when open.</td></tr>
+    <tr><td><b>SSR-25DA (25 A solid-state relay)</b></td>
+        <td>Input: <code>+</code> · <code>−</code>  · Output: <code>L1</code> · <code>L2</code> (screw terminals)</td>
+        <td>Active-HIGH DC control. + → Arduino D22, − → GND. L1/L2 switches the motor's LIVE mains wire. Fuse before it; enclose it; heatsink it.</td></tr>
+  </tbody>
+</table>
+
+<!-- ─────────────── 2 · Where each sensor lives on the rig ─────────────── -->
+<h2>2 · Where each sensor physically sits on the rig</h2>
+<table>
+  <thead><tr><th>Sensor</th><th>Physical location</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>MPU6050 (0x68)</td>
+        <td>Bolted to the <b>Support-A motor mount</b> (the fixed clamp).</td>
+        <td>Motor vibration. Per D-17 the rig-leg MPU was dropped — thick vibration pads + heavy rig make the baseline pointless. Second MPU stays on the shelf as spare.</td></tr>
+    <tr><td>A3144 Hall + magnet</td>
+        <td>Fixed sensor station, <b>~5 mm from the shaft</b>. Magnet epoxied to shaft.</td>
+        <td>RPM by counting pulses per revolution.</td></tr>
+    <tr><td>3× MAX6675 K-type probes</td>
+        <td>Magnetic base probes on the motor housing at <b>DE, NDE, stator midpoint</b>.</td>
+        <td>Housing thermal profile — feeds the cold/hot gate.</td></tr>
+    <tr><td>MAX9814 mic</td>
+        <td>Fixed sensor station, <b>~30 cm from the motor</b>.</td>
+        <td>Uncalibrated relative loudness — comparative use only.</td></tr>
+    <tr><td>DHT22</td>
+        <td>Fixed sensor station, in still air, away from the motor housing.</td>
+        <td>Ambient temperature (defines "cold" as ≤ ambient + 20 °C).</td></tr>
+    <tr><td>YF-S201 flow</td>
+        <td>Inline on the pump outlet with hose-clamp reducer.</td>
+        <td>L/min for Sub-B efficiency calc. Only used when motor has a pump.</td></tr>
+    <tr><td>PZEM-004T v3 CT donut</td>
+        <td>At the mains breaker; live wire loops through the donut <b>N times — N as recorded by the calibration</b> (D-116; historically 7–8).</td>
+        <td>V, I, P, PF, Hz. Loop count is entered in the software's calibration section.</td></tr>
+    <tr><td>Arduino + breadboard</td>
+        <td>Mounted on a small perfboard tray next to the rig.</td>
+        <td>Short jumper runs to every sensor keep signal noise low.</td></tr>
+    <tr><td>INA226 + 100 Ω R + alligator clips</td>
+        <td>On the breadboard (bottom half). Alligator clips reach out to the motor winding terminals when doing R measurement.</td>
+        <td>Automated R_meas — replaces the manual multimeter step. Only used when the motor is fully <b>disconnected from mains</b>.</td></tr>
+    <tr><td>5 V single-channel relay</td>
+        <td>VCC + GND pins plug DIRECTLY into the bottom power rails; only the IN pin sits on the tie-strip at column i24. Screw terminals in-line with the INA226 IN− lead.</td>
+        <td>Isolates the INA226 test circuit from the winding when the relay is OPEN. Software closes it only for the 3-second read; open the rest of the time.</td></tr>
+    <tr><td>SSR-25DA (25 A)</td>
+        <td>Mounted OUTSIDE the breadboard on a heatsink, in an enclosed box next to the workshop panel. Fuse before it.</td>
+        <td>Switches the motor's LIVE mains wire. Software commands ON/OFF for cold-PF, no-load, operational, cycling, installation, pump. Physical workshop breaker is still the primary cut.</td></tr>
+  </tbody>
+</table>
+
+<div class="callout danger">
+  <b>⚠ Mains-switching safety.</b> The SSR-25DA breaks the LIVE wire only, not neutral. The software commanding OFF is <b>not</b> a mains-safe disconnect. Before touching a winding for the megohmmeter test or the INA226 R test, you MUST also OPEN the workshop panel breaker. Software SSR is for TIMING, not for safety isolation.
+</div>
+
+<!-- ─────────────── 3 · Column map on the breadboard ─────────────── -->
+<h2>3 · Which columns each sensor takes on the breadboard</h2>
+<p>The MB-102 has 63 columns (1 → 63). Each column of 5 tie-holes is electrically one node. Sensors plug in perpendicular to the rows; each pin sits in its own column. Below is the column layout you'll build.</p>
+<table>
+  <thead><tr><th>Sensor</th><th>Columns</th><th>Column-by-column pin assignment</th></tr></thead>
+  <tbody>
+    <tr><td>PZEM-004T v3</td>
+        <td><em>direct-to-Arduino</em> (no breadboard)</td>
+        <td>Cut-cable termination — the four male pins plug straight into the Arduino headers: PZEM VCC→<code>5V</code>, PZEM GND→<code>GND</code>, PZEM RX→<code>D18 (TX1)</code>, PZEM TX→<code>D19 (RX1)</code>. Cols 3-6 that used to hold this module are now free.</td></tr>
+    <tr><td>MPU6050 (0x68, Support-A mount)</td>
+        <td><span class="col-tag">8</span>—<span class="col-tag">15</span></td>
+        <td>c8 = VCC, c9 = GND, c10 = SCL, c11 = SDA. AD0 floats (default 0x68). Second MPU dropped per D-17 — cols 17-24 free for future add-ons.</td></tr>
+    <tr><td>MAX6675 #1 (T1 DE)</td>
+        <td><span class="col-tag">26</span>—<span class="col-tag">30</span></td>
+        <td>c26 = GND, c27 = VCC, c28 = SCK, c29 = CS, c30 = SO</td></tr>
+    <tr><td>MAX6675 #2 (T2 NDE)</td>
+        <td><span class="col-tag">32</span>—<span class="col-tag">36</span></td>
+        <td>c32 = GND, c33 = VCC, c34 = SCK, c35 = CS, c36 = SO</td></tr>
+    <tr><td>MAX6675 #3 (T3 stator)</td>
+        <td><span class="col-tag">38</span>—<span class="col-tag">42</span></td>
+        <td>c38 = GND, c39 = VCC, c40 = SCK, c41 = CS, c42 = SO</td></tr>
+    <tr><td>MAX9814 mic</td>
+        <td><span class="col-tag">44</span>—<span class="col-tag">48</span></td>
+        <td>c44 = AR (leave), c45 = OUT, <b>c46 = GAIN → jumper to GND rail</b>, c47 = VDD, c48 = GND</td></tr>
+    <tr><td>DHT22 module</td>
+        <td><span class="col-tag">51</span>—<span class="col-tag">53</span></td>
+        <td>c51 = VCC, c52 = DATA <b>(add 10 kΩ pull-up c52 → 5 V rail)</b>, c53 = GND</td></tr>
+    <tr><td>A3144 Hall</td>
+        <td><span class="col-tag">55</span>—<span class="col-tag">57</span></td>
+        <td>c55 = VCC, c56 = OUT, c57 = GND</td></tr>
+    <tr><td>YF-S201 flow (3 loose wires)</td>
+        <td><span class="col-tag">59</span>—<span class="col-tag">61</span></td>
+        <td>c59 = Red (5V), c60 = Yellow (signal), c61 = Black (GND)</td></tr>
+    <tr><td><b>INA226</b> (bottom half, row <b>i</b>)</td>
+        <td><span class="col-tag">i13</span>—<span class="col-tag">i20</span></td>
+        <td>i13 = VCC → 5 V rail. i14 = GND → GND rail. i15 = SDA → jumper to top c11 (I²C SDA). i16 = SCL → jumper to top c10 (I²C SCL). i17 = ALE (leave floating). i18 = USB pad (leave floating). i19 = IN− → 5 V relay COM. i20 = IN+ → via 100 Ω 1 W resistor to 5 V rail.</td></tr>
+    <tr><td><b>5 V relay module</b> (bottom half)</td>
+        <td><em>VCC/GND direct-to-rail</em>, <span class="col-tag">i24</span> for IN</td>
+        <td>VCC pin plugs <b>directly into the bottom + rail (5 V)</b>. GND pin plugs <b>directly into the bottom − rail (GND)</b>. Only the IN pin sits on the breadboard grid at column i24, jumpered to Arduino <code>D23</code>. Screw terminals: COM ← INA226 IN− (i19). NO → alligator clip A (motor winding). Alligator clip B → GND rail.</td></tr>
+    <tr><td><b>SSR-25DA</b> (OFF the breadboard)</td>
+        <td>—</td>
+        <td>Input +: jumper from any bottom-half column (say c26-f) that goes to Arduino D22. Input −: same rail as GND. Output terminals wired in-line with the motor's LIVE mains wire, fused before the SSR, inside an enclosed junction box.</td></tr>
+  </tbody>
+</table>
+
+<div class="callout">
+  <b>Missing from your Hepsiburada order:</b> a small current-limit resistor.  Buy <b>one 100 Ω 1 W resistor</b> (2 TL at any hardware shop). Fits in series between the breadboard 5 V rail and the INA226 VIN+ pin — see step 15 below. Without it, a shorted winding would dump 1+ A through the INA226 and USB port.
+</div>
+
+<!-- ─────────────── 4 · The diagram ─────────────── -->
+<h2>4 · The diagram</h2>
+<div class="schematic-wrap">
+<svg viewBox="0 0 1900 1350" xmlns="http://www.w3.org/2000/svg"
+     style="background:#111;">
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- BREADBOARD — top-center of canvas. Landscape. Real MB-102 layout.  -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <g id="breadboard" transform="translate(240, 60)">
+    <!-- Body -->
+    <rect x="0" y="0" width="1600" height="330" rx="6"
+          fill="#f5ecc7" stroke="#a8935a" stroke-width="1.5"/>
+    <text x="800" y="-8" text-anchor="middle" fill="#a8935a"
+          font-size="14" font-weight="700">MB-102 breadboard · 63 columns · plugs in perpendicular</text>
+
+    <!-- Column numbers (top) -->
+    <g fill="#666" font-size="9" text-anchor="middle" font-family="Consolas,Menlo,monospace">
+      <text x="30" y="12">1</text>       <text x="245" y="12">10</text>
+      <text x="490" y="12">20</text>     <text x="735" y="12">30</text>
+      <text x="980" y="12">40</text>     <text x="1225" y="12">50</text>
+      <text x="1470" y="12">60</text>    <text x="1567" y="12">63</text>
+    </g>
+
+    <!-- Top + rail (5V, red edge) -->
+    <line x1="10" y1="22" x2="1590" y2="22" stroke="#d9534f" stroke-width="2"/>
+    <text x="-5" y="28" text-anchor="end" fill="#d9534f" font-size="11" font-weight="700">+</text>
+    <text x="1595" y="28" fill="#d9534f" font-size="11" font-weight="700">+ (5 V rail)</text>
+
+    <!-- Top - rail (GND) -->
+    <line x1="10" y1="42" x2="1590" y2="42" stroke="#3a80c2" stroke-width="2"/>
+    <text x="-5" y="48" text-anchor="end" fill="#62b3ea" font-size="11" font-weight="700">−</text>
+    <text x="1595" y="48" fill="#62b3ea" font-size="11" font-weight="700">− (GND rail)</text>
+
+    <!-- Row labels for main tie strips (top block a-e) -->
+    <g fill="#a8935a" font-size="9" font-family="Consolas,Menlo,monospace" text-anchor="end">
+      <text x="-4" y="80">a</text>
+      <text x="-4" y="100">b</text>
+      <text x="-4" y="120">c</text>
+      <text x="-4" y="140">d</text>
+      <text x="-4" y="160">e</text>
+      <text x="-4" y="205">f</text>
+      <text x="-4" y="225">g</text>
+      <text x="-4" y="245">h</text>
+      <text x="-4" y="265">i</text>
+      <text x="-4" y="285">j</text>
+    </g>
+
+    <!-- Central gap (dark stripe indicating the DIP-package channel) -->
+    <rect x="10" y="170" width="1580" height="20" fill="#e0d5b0" stroke="#a8935a" stroke-width="0.3"/>
+    <text x="800" y="184" text-anchor="middle" fill="#a8935a" font-size="9">
+      · · · centre channel · · ·</text>
+
+    <!-- Hole grid — 63 columns × 10 main rows. Radius 2, spacing 25 for readability. -->
+    <!-- Column x = 20 + (col-1)*25 for col 1..63.  Rows a..e y = 75/95/115/135/155.  -->
+    <!--                                             Rows f..j y = 200/220/240/260/280. -->
+    <g fill="#c2b285">
+      <!-- Programmatic hole grid — use a JS-generated pattern instead of listing 630 circles. -->
+      <!-- Instead use a repeating pattern element (defs). -->
+    </g>
+
+    <!-- We'll use a pattern for compactness. -->
+    <defs>
+      <pattern id="holes-top" x="20" y="65" width="25" height="20" patternUnits="userSpaceOnUse">
+        <circle cx="0" cy="10" r="1.8" fill="#c2b285"/>
+      </pattern>
+      <pattern id="holes-bot" x="20" y="190" width="25" height="20" patternUnits="userSpaceOnUse">
+        <circle cx="0" cy="10" r="1.8" fill="#c2b285"/>
+      </pattern>
+    </defs>
+    <rect x="20" y="65"  width="1550" height="100" fill="url(#holes-top)"/>
+    <rect x="20" y="190" width="1550" height="100" fill="url(#holes-bot)"/>
+
+    <!-- Column-number marks (every 5th column) as faint tick lines -->
+    <g stroke="#d3c397" stroke-width="0.4">
+      <!-- Skip for compactness — column numbers labeled above are enough. -->
+    </g>
+
+    <!-- Bottom - rail (GND) -->
+    <line x1="10" y1="303" x2="1590" y2="303" stroke="#3a80c2" stroke-width="2"/>
+    <text x="-5" y="309" text-anchor="end" fill="#62b3ea" font-size="11" font-weight="700">−</text>
+    <text x="1595" y="309" fill="#62b3ea" font-size="11" font-weight="700">− (GND rail)</text>
+
+    <!-- Bottom + rail (5V) -->
+    <line x1="10" y1="323" x2="1590" y2="323" stroke="#d9534f" stroke-width="2"/>
+    <text x="-5" y="329" text-anchor="end" fill="#d9534f" font-size="11" font-weight="700">+</text>
+    <text x="1595" y="329" fill="#d9534f" font-size="11" font-weight="700">+ (5 V rail)</text>
+
+    <!-- ── Sensor blocks positioned on the breadboard ── -->
+    <!-- x = 20 + (col-1)*25 for the col.  Vertical extent = tie strip (y 65..165). -->
+
+    <!-- PZEM — NO breadboard placement; plugs directly into the Arduino.  Cols 3-6 are now free. -->
+    <g>
+      <rect x="55" y="72" width="95" height="80" rx="6"
+            fill="#0f0f0f" stroke="#333" stroke-dasharray="4,3" stroke-width="1"/>
+      <text x="102" y="105" text-anchor="middle" fill="#666" font-size="11" font-style="italic">
+        cols 3—6 free
+      </text>
+      <text x="102" y="121" text-anchor="middle" fill="#555" font-size="8">
+        (PZEM plugged direct to Arduino)
+      </text>
+    </g>
+
+    <!-- Single MPU6050 (0x68, Support-A mount) — cols 8-15 per D-17. -->
+    <g>
+      <rect x="180" y="72" width="205" height="80" rx="3"
+            fill="#22263a" stroke="#5cb85c" stroke-width="1.4" opacity="0.92"/>
+      <text x="283" y="90" text-anchor="middle" fill="#5cb85c" font-size="10" font-weight="700">MPU6050 (0x68 Support-A)</text>
+      <text x="283" y="102" text-anchor="middle" fill="#aaa" font-size="8">cols 8—15  ·  AD0 floats  ·  single MPU (D-17)</text>
+      <text x="195" y="140" text-anchor="middle" fill="#d9534f" font-size="7" font-weight="700">VCC</text>
+      <text x="220" y="140" text-anchor="middle" fill="#eee"    font-size="7" font-weight="700">GND</text>
+      <text x="245" y="140" text-anchor="middle" fill="#62b3ea" font-size="7" font-weight="700">SCL</text>
+      <text x="270" y="140" text-anchor="middle" fill="#f0ad4e" font-size="7" font-weight="700">SDA</text>
+      <text x="295" y="140" text-anchor="middle" fill="#555"    font-size="7">XDA</text>
+      <text x="320" y="140" text-anchor="middle" fill="#555"    font-size="7">XCL</text>
+      <text x="345" y="140" text-anchor="middle" fill="#555"    font-size="7">AD0</text>
+      <text x="370" y="140" text-anchor="middle" fill="#555"    font-size="7">INT</text>
+    </g>
+
+    <!-- Cols 17-24 marked free — second MPU dropped per D-17. -->
+    <g>
+      <rect x="405" y="72" width="205" height="80" rx="6"
+            fill="#0f0f0f" stroke="#333" stroke-dasharray="4,3" stroke-width="1"/>
+      <text x="508" y="112" text-anchor="middle" fill="#666" font-size="11" font-style="italic">
+        cols 17—24 free
+      </text>
+      <text x="508" y="128" text-anchor="middle" fill="#555" font-size="9">
+        (second MPU dropped — D-17)
+      </text>
+    </g>
+
+    <!-- MAX6675 #1 cols 26-30 -->
+    <g>
+      <rect x="630" y="72" width="120" height="80" rx="3"
+            fill="#22263a" stroke="#8fbcff" stroke-width="1.2" opacity="0.92"/>
+      <text x="690" y="90" text-anchor="middle" fill="#8fbcff" font-size="10" font-weight="700">MAX6675 #1</text>
+      <text x="690" y="102" text-anchor="middle" fill="#aaa" font-size="8">cols 26—30 · T1 DE</text>
+      <text x="645" y="140" text-anchor="middle" fill="#eee"     font-size="7" font-weight="700">GND</text>
+      <text x="670" y="140" text-anchor="middle" fill="#d9534f" font-size="7" font-weight="700">VCC</text>
+      <text x="695" y="140" text-anchor="middle" fill="#a3a3f7" font-size="7" font-weight="700">SCK</text>
+      <text x="720" y="140" text-anchor="middle" fill="#ffc040" font-size="7" font-weight="700">CS</text>
+      <text x="745" y="140" text-anchor="middle" fill="#5cb85c" font-size="7" font-weight="700">SO</text>
+    </g>
+
+    <!-- MAX6675 #2 cols 32-36 -->
+    <g>
+      <rect x="780" y="72" width="120" height="80" rx="3"
+            fill="#22263a" stroke="#8fbcff" stroke-width="1.2" opacity="0.92"/>
+      <text x="840" y="90" text-anchor="middle" fill="#8fbcff" font-size="10" font-weight="700">MAX6675 #2</text>
+      <text x="840" y="102" text-anchor="middle" fill="#aaa" font-size="8">cols 32—36 · T2 NDE</text>
+      <text x="795" y="140" text-anchor="middle" fill="#eee"     font-size="7" font-weight="700">GND</text>
+      <text x="820" y="140" text-anchor="middle" fill="#d9534f" font-size="7" font-weight="700">VCC</text>
+      <text x="845" y="140" text-anchor="middle" fill="#a3a3f7" font-size="7" font-weight="700">SCK</text>
+      <text x="870" y="140" text-anchor="middle" fill="#ffc040" font-size="7" font-weight="700">CS</text>
+      <text x="895" y="140" text-anchor="middle" fill="#5cb85c" font-size="7" font-weight="700">SO</text>
+    </g>
+
+    <!-- MAX6675 #3 cols 38-42 -->
+    <g>
+      <rect x="930" y="72" width="120" height="80" rx="3"
+            fill="#22263a" stroke="#8fbcff" stroke-width="1.2" opacity="0.92"/>
+      <text x="990" y="90" text-anchor="middle" fill="#8fbcff" font-size="10" font-weight="700">MAX6675 #3</text>
+      <text x="990" y="102" text-anchor="middle" fill="#aaa" font-size="8">cols 38—42 · T3 stator</text>
+      <text x="945" y="140" text-anchor="middle" fill="#eee"     font-size="7" font-weight="700">GND</text>
+      <text x="970" y="140" text-anchor="middle" fill="#d9534f" font-size="7" font-weight="700">VCC</text>
+      <text x="995" y="140" text-anchor="middle" fill="#a3a3f7" font-size="7" font-weight="700">SCK</text>
+      <text x="1020" y="140" text-anchor="middle" fill="#ffc040" font-size="7" font-weight="700">CS</text>
+      <text x="1045" y="140" text-anchor="middle" fill="#5cb85c" font-size="7" font-weight="700">SO</text>
+    </g>
+
+    <!-- MAX9814 mic cols 44-48 -->
+    <g>
+      <rect x="1080" y="72" width="120" height="80" rx="3"
+            fill="#22263a" stroke="#8fbcff" stroke-width="1.2" opacity="0.92"/>
+      <text x="1140" y="90" text-anchor="middle" fill="#8fbcff" font-size="10" font-weight="700">MAX9814 mic</text>
+      <text x="1140" y="102" text-anchor="middle" fill="#aaa" font-size="8">cols 44—48</text>
+      <text x="1095" y="140" text-anchor="middle" fill="#555"    font-size="7">AR</text>
+      <text x="1120" y="140" text-anchor="middle" fill="#ffa270" font-size="7" font-weight="700">OUT</text>
+      <text x="1145" y="140" text-anchor="middle" fill="#eee"    font-size="7" font-weight="700">GAIN</text>
+      <text x="1170" y="140" text-anchor="middle" fill="#d9534f" font-size="7" font-weight="700">VDD</text>
+      <text x="1195" y="140" text-anchor="middle" fill="#eee"    font-size="7" font-weight="700">GND</text>
+    </g>
+
+    <!-- DHT22 cols 51-53 -->
+    <g>
+      <rect x="1230" y="72" width="70" height="80" rx="3"
+            fill="#22263a" stroke="#8fbcff" stroke-width="1.2" opacity="0.92"/>
+      <text x="1265" y="90" text-anchor="middle" fill="#8fbcff" font-size="10" font-weight="700">DHT22</text>
+      <text x="1265" y="102" text-anchor="middle" fill="#aaa" font-size="8">c 51—53</text>
+      <text x="1245" y="140" text-anchor="middle" fill="#d9534f" font-size="7" font-weight="700">VCC</text>
+      <text x="1270" y="140" text-anchor="middle" fill="#b1e04a" font-size="7" font-weight="700">DAT</text>
+      <text x="1295" y="140" text-anchor="middle" fill="#eee"    font-size="7" font-weight="700">GND</text>
+    </g>
+
+    <!-- A3144 Hall cols 55-57 -->
+    <g>
+      <rect x="1330" y="72" width="70" height="80" rx="3"
+            fill="#22263a" stroke="#8fbcff" stroke-width="1.2" opacity="0.92"/>
+      <text x="1365" y="90" text-anchor="middle" fill="#8fbcff" font-size="10" font-weight="700">A3144</text>
+      <text x="1365" y="102" text-anchor="middle" fill="#aaa" font-size="8">c 55—57</text>
+      <text x="1345" y="140" text-anchor="middle" fill="#d9534f" font-size="7" font-weight="700">VCC</text>
+      <text x="1370" y="140" text-anchor="middle" fill="#7d5ffb" font-size="7" font-weight="700">OUT</text>
+      <text x="1395" y="140" text-anchor="middle" fill="#eee"    font-size="7" font-weight="700">GND</text>
+    </g>
+
+    <!-- YF-S201 cols 59-61 (loose wires, not a module) -->
+    <g>
+      <rect x="1430" y="72" width="70" height="80" rx="3"
+            fill="#1e2e1e" stroke="#5cb85c" stroke-width="1.2" opacity="0.92"
+            stroke-dasharray="4,2"/>
+      <text x="1465" y="90" text-anchor="middle" fill="#5cb85c" font-size="10" font-weight="700">YF-S201</text>
+      <text x="1465" y="102" text-anchor="middle" fill="#aaa" font-size="8">loose · c 59—61</text>
+      <text x="1445" y="140" text-anchor="middle" fill="#d9534f" font-size="7" font-weight="700">Red</text>
+      <text x="1470" y="140" text-anchor="middle" fill="#7d5ffb" font-size="7" font-weight="700">Yel</text>
+      <text x="1495" y="140" text-anchor="middle" fill="#eee"    font-size="7" font-weight="700">Blk</text>
+    </g>
+
+    <!-- INA226 — BOTTOM HALF, row i, cols 13-20.  Col x = 20 + (n-1)*25. -->
+    <!-- col 13 → x = 320,  col 20 → x = 495.  Row i is y ≈ 265 (rows f..j at 200-290). -->
+    <g>
+      <rect x="315" y="245" width="200" height="45" rx="3"
+            fill="#2a1a2e" stroke="#ff8fa6" stroke-width="1.4" opacity="0.94"/>
+      <text x="415" y="260" text-anchor="middle" fill="#ff8fa6" font-size="10" font-weight="700">INA226 · 0x40 · auto-R</text>
+      <text x="415" y="272" text-anchor="middle" fill="#aaa" font-size="8">row i · cols 13—20</text>
+      <!-- pin labels aligned to columns 13..20 -->
+      <text x="320" y="286" text-anchor="middle" fill="#d9534f" font-size="7" font-weight="700">VCC</text>
+      <text x="345" y="286" text-anchor="middle" fill="#eee"    font-size="7" font-weight="700">GND</text>
+      <text x="370" y="286" text-anchor="middle" fill="#f0ad4e" font-size="7" font-weight="700">SDA</text>
+      <text x="395" y="286" text-anchor="middle" fill="#62b3ea" font-size="7" font-weight="700">SCL</text>
+      <text x="420" y="286" text-anchor="middle" fill="#666"    font-size="7" font-weight="700">ALE</text>
+      <text x="445" y="286" text-anchor="middle" fill="#666"    font-size="7" font-weight="700">USB</text>
+      <text x="470" y="286" text-anchor="middle" fill="#ffc040" font-size="7" font-weight="700">IN−</text>
+      <text x="495" y="286" text-anchor="middle" fill="#ffc040" font-size="7" font-weight="700">IN+</text>
+    </g>
+
+    <!-- 100 Ω current-limit resistor: between top + rail and INA226 IN+ (i20 → x=495) -->
+    <g>
+      <line x1="495" y1="22" x2="495" y2="245" stroke="#ff8fa6" stroke-width="1.5"
+            stroke-dasharray="2,3"/>
+      <rect x="483" y="150" width="24" height="16" fill="#a53c3c" stroke="#eee" stroke-width="0.5"/>
+      <text x="495" y="162" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">100Ω</text>
+    </g>
+
+    <!-- 5 V relay — VCC + GND plug straight into the power rails; only IN sits on the tie strip at col i24 (x=595). -->
+    <g>
+      <rect x="540" y="245" width="65" height="45" rx="3"
+            fill="#2e1a2a" stroke="#ff5599" stroke-width="1.4" opacity="0.94"/>
+      <text x="572" y="260" text-anchor="middle" fill="#ff5599" font-size="10" font-weight="700">5V relay</text>
+      <text x="572" y="272" text-anchor="middle" fill="#aaa" font-size="8">IN on i24 · VCC/GND direct to rails</text>
+      <text x="545" y="286" text-anchor="middle" fill="#d9534f" font-size="7" font-weight="700">VCC↓+</text>
+      <text x="570" y="286" text-anchor="middle" fill="#eee"    font-size="7" font-weight="700">GND↓−</text>
+      <text x="595" y="286" text-anchor="middle" fill="#b1e04a" font-size="7" font-weight="700">IN</text>
+    </g>
+    <!-- Show VCC and GND arrows going DIRECTLY into their rails, bypassing the tie-strip. -->
+    <g stroke-dasharray="3,2">
+      <line x1="545" y1="285" x2="545" y2="323" stroke="#d9534f" stroke-width="1.2"/>
+      <line x1="570" y1="285" x2="570" y2="303" stroke="#666"    stroke-width="1.2"/>
+    </g>
+
+    <!-- Screw-terminal lead: INA226 IN− (i19 = x=470) → relay COM → NO → alligator clip A → winding -->
+    <g>
+      <line x1="470" y1="290" x2="470" y2="315" stroke="#ff8fa6" stroke-width="1.8"/>
+      <line x1="470" y1="315" x2="640" y2="315" stroke="#ff8fa6" stroke-width="1.8"/>
+      <line x1="640" y1="315" x2="670" y2="323" stroke="#eee" stroke-width="2"/>
+      <text x="680" y="320" fill="#ff8fa6" font-size="8" font-weight="700">→ 5V relay COM → NO → alligator clip A → winding</text>
+    </g>
+    <!-- Alligator clip B: separate wire, GND → winding return -->
+    <g>
+      <line x1="700" y1="303" x2="700" y2="335" stroke="#666" stroke-width="1.5"/>
+      <line x1="700" y1="335" x2="670" y2="343" stroke="#eee" stroke-width="2"/>
+      <text x="680" y="345" fill="#888" font-size="8" font-weight="700">→ alligator clip B → GND rail (winding return)</text>
+    </g>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- ARDUINO MEGA — bottom, pins re-labeled in DESTINATION-COLUMN ORDER   -->
+  <!-- so every wire is a STRAIGHT vertical line.  Zero crossings.          -->
+  <!-- Below each pin, the real physical pin number is printed underneath.  -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <g id="arduino">
+    <rect x="240" y="720" width="1600" height="100" rx="8"
+          fill="#0d3a5c" stroke="#2b7fbf" stroke-width="2"/>
+    <text x="1040" y="742" text-anchor="middle" fill="#8fbcff"
+          font-size="14" font-weight="700">Arduino Mega 2560 R3 · pins shown in wiring order (below each pin: real physical pin on your Mega)</text>
+
+    <!-- Pin boxes, each at the SAME X as its destination column. -->
+    <!-- Column x = 260 + (col-1)*25.  All wires go STRAIGHT UP. -->
+    <g font-size="9" font-family="Consolas,Menlo,monospace" text-anchor="middle" font-weight="700">
+      <!-- 5V → col 1, x=260 -->
+      <rect x="248" y="760" width="30" height="20" fill="#d9534f"/>
+      <text x="263" y="774" fill="#111">5V</text>
+      <text x="263" y="800" fill="#aaa" font-size="8">5V pin</text>
+
+      <!-- D18 → PZEM RX (direct, no breadboard) -->
+      <rect x="317" y="760" width="36" height="20" fill="#40d0ff"/>
+      <text x="335" y="774" fill="#111">D18</text>
+      <text x="335" y="800" fill="#aaa" font-size="8">TX1→PZEM</text>
+
+      <!-- D19 → PZEM TX (direct, no breadboard) -->
+      <rect x="342" y="760" width="36" height="20" fill="#40d0ff"/>
+      <text x="360" y="774" fill="#111">D19</text>
+      <text x="360" y="800" fill="#aaa" font-size="8">RX1→PZEM</text>
+
+      <!-- D21 → col 10, x=485 -->
+      <rect x="467" y="760" width="36" height="20" fill="#62b3ea"/>
+      <text x="485" y="774" fill="#111">D21</text>
+      <text x="485" y="800" fill="#aaa" font-size="8">SCL</text>
+
+      <!-- D20 → col 11, x=510 -->
+      <rect x="492" y="760" width="36" height="20" fill="#f0ad4e"/>
+      <text x="510" y="774" fill="#111">D20</text>
+      <text x="510" y="800" fill="#aaa" font-size="8">SDA</text>
+
+      <!-- 3V3 pin present on the Arduino but UNUSED (single MPU, no AD0 jumper - D-17) -->
+      <rect x="742" y="760" width="36" height="20" fill="#ff8fa6" opacity="0.35"/>
+      <text x="760" y="774" fill="#333">3V3</text>
+      <text x="760" y="800" fill="#666" font-size="8">unused</text>
+
+      <!-- D52 → col 28, x=935 -->
+      <rect x="917" y="760" width="36" height="20" fill="#a3a3f7"/>
+      <text x="935" y="774" fill="#111">D52</text>
+      <text x="935" y="800" fill="#aaa" font-size="8">SCK</text>
+
+      <!-- D7 → col 29, x=960 -->
+      <rect x="943" y="760" width="34" height="20" fill="#ffc040"/>
+      <text x="960" y="774" fill="#111">D7</text>
+      <text x="960" y="800" fill="#aaa" font-size="8">CS1</text>
+
+      <!-- D50 → col 30, x=985 -->
+      <rect x="967" y="760" width="36" height="20" fill="#5cb85c"/>
+      <text x="985" y="774" fill="#111">D50</text>
+      <text x="985" y="800" fill="#aaa" font-size="8">MISO</text>
+
+      <!-- D8 → col 35, x=1110 -->
+      <rect x="1093" y="760" width="34" height="20" fill="#ffc040"/>
+      <text x="1110" y="774" fill="#111">D8</text>
+      <text x="1110" y="800" fill="#aaa" font-size="8">CS2</text>
+
+      <!-- D9 → col 41, x=1260 -->
+      <rect x="1243" y="760" width="34" height="20" fill="#ffc040"/>
+      <text x="1260" y="774" fill="#111">D9</text>
+      <text x="1260" y="800" fill="#aaa" font-size="8">CS3</text>
+
+      <!-- A0 → col 45, x=1360 -->
+      <rect x="1343" y="760" width="34" height="20" fill="#ffa270"/>
+      <text x="1360" y="774" fill="#111">A0</text>
+      <text x="1360" y="800" fill="#aaa" font-size="8">Mic</text>
+
+      <!-- D6 → col 52, x=1535 -->
+      <rect x="1518" y="760" width="34" height="20" fill="#b1e04a"/>
+      <text x="1535" y="774" fill="#111">D6</text>
+      <text x="1535" y="800" fill="#aaa" font-size="8">DHT</text>
+
+      <!-- D2 → col 56, x=1635 -->
+      <rect x="1618" y="760" width="34" height="20" fill="#7d5ffb"/>
+      <text x="1635" y="774" fill="#111">D2</text>
+      <text x="1635" y="800" fill="#aaa" font-size="8">INT0</text>
+
+      <!-- D3 → col 60, x=1735 -->
+      <rect x="1718" y="760" width="34" height="20" fill="#7d5ffb"/>
+      <text x="1735" y="774" fill="#111">D3</text>
+      <text x="1735" y="800" fill="#aaa" font-size="8">INT1</text>
+
+      <!-- GND → col 63, x=1810 -->
+      <rect x="1793" y="760" width="34" height="20" fill="#111" stroke="#666"/>
+      <text x="1810" y="774" fill="#eee">GND</text>
+      <text x="1810" y="800" fill="#aaa" font-size="8">GND pin</text>
+    </g>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- WIRES — every wire is a STRAIGHT VERTICAL line. Zero crossings.     -->
+  <!-- Column x = 260 + (col-1)*25.  Wires go from y=760 (Arduino pin top)  -->
+  <!-- straight up to y=390 (breadboard top rail).                          -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+
+  <line x1="263"  y1="760" x2="263"  y2="390" stroke="#d9534f" stroke-width="3"/>
+  <!-- D18 and D19 wires removed — PZEM cable plugs directly into these Arduino pins. -->
+  <!-- Short annotation arrows going OUT of the Arduino (not into the breadboard): -->
+  <line x1="335" y1="758" x2="335" y2="735" stroke="#40d0ff" stroke-width="2"/>
+  <line x1="360" y1="758" x2="360" y2="735" stroke="#40d0ff" stroke-width="2"/>
+  <text x="347" y="725" text-anchor="middle" fill="#40d0ff" font-size="9" font-weight="700">→ PZEM cable</text>
+  <line x1="485"  y1="760" x2="485"  y2="390" stroke="#62b3ea" stroke-width="2"/>
+  <line x1="510"  y1="760" x2="510"  y2="390" stroke="#f0ad4e" stroke-width="2"/>
+  <!-- 3.3V wire removed — single MPU (D-17) means no AD0 jumper is needed. -->
+  <!-- Arduino 3V3 pin remains visible above but is dimmed and unused. -->
+  <line x1="935"  y1="760" x2="935"  y2="390" stroke="#a3a3f7" stroke-width="2"/>
+  <line x1="960"  y1="760" x2="960"  y2="390" stroke="#ffc040" stroke-width="2"/>
+  <line x1="985"  y1="760" x2="985"  y2="390" stroke="#5cb85c" stroke-width="2"/>
+  <line x1="1110" y1="760" x2="1110" y2="390" stroke="#ffc040" stroke-width="2"/>
+  <line x1="1260" y1="760" x2="1260" y2="390" stroke="#ffc040" stroke-width="2"/>
+  <line x1="1360" y1="760" x2="1360" y2="390" stroke="#ffa270" stroke-width="2"/>
+  <line x1="1535" y1="760" x2="1535" y2="390" stroke="#b1e04a" stroke-width="2"/>
+  <line x1="1635" y1="760" x2="1635" y2="390" stroke="#7d5ffb" stroke-width="2"/>
+  <line x1="1735" y1="760" x2="1735" y2="390" stroke="#7d5ffb" stroke-width="2"/>
+  <line x1="1810" y1="760" x2="1810" y2="390" stroke="#888"    stroke-width="3"/>
+
+  <!-- Small text annotations near each wire showing the destination column -->
+  <g font-family="Consolas,Menlo,monospace" font-size="9" text-anchor="middle">
+    <text x="263"  y="700" fill="#d9534f">c1  +5V</text>
+    <text x="335"  y="700" fill="#666">c4 free</text>
+    <text x="360"  y="700" fill="#666">c5 free</text>
+    <text x="485"  y="700" fill="#62b3ea">c10</text>
+    <text x="510"  y="700" fill="#f0ad4e">c11</text>
+    <text x="760"  y="700" fill="#555">c21 (free)</text>
+    <text x="935"  y="700" fill="#a3a3f7">c28</text>
+    <text x="960"  y="700" fill="#ffc040">c29</text>
+    <text x="985"  y="700" fill="#5cb85c">c30</text>
+    <text x="1110" y="700" fill="#ffc040">c35</text>
+    <text x="1260" y="700" fill="#ffc040">c41</text>
+    <text x="1360" y="700" fill="#ffa270">c45</text>
+    <text x="1535" y="700" fill="#b1e04a">c52</text>
+    <text x="1635" y="700" fill="#7d5ffb">c56</text>
+    <text x="1735" y="700" fill="#7d5ffb">c60</text>
+    <text x="1810" y="700" fill="#eee">c63 GND</text>
+  </g>
+
+  <!-- Daisy-jumper hints across the breadboard (drawn INSIDE the tie-strip area). -->
+  <!-- SDA / SCL are single-endpoint now (single MPU, D-17) — no daisy needed. -->
+  <g stroke-dasharray="4,3" opacity="0.85">
+    <!-- SCK: c28 → c34 → c40 -->
+    <line x1="935" y1="215" x2="1085" y2="215" stroke="#a3a3f7" stroke-width="2"/>
+    <line x1="1085" y1="215" x2="1235" y2="215" stroke="#a3a3f7" stroke-width="2"/>
+    <text x="1080" y="208" text-anchor="middle" fill="#a3a3f7" font-size="9">SCK daisy c28 → 34 → 40</text>
+    <!-- MISO: c30 → c36 → c42 -->
+    <line x1="985" y1="230" x2="1135" y2="230" stroke="#5cb85c" stroke-width="2"/>
+    <line x1="1135" y1="230" x2="1285" y2="230" stroke="#5cb85c" stroke-width="2"/>
+    <text x="1130" y="243" text-anchor="middle" fill="#5cb85c" font-size="9">MISO daisy c30 → 36 → 42</text>
+  </g>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!-- Legend right side — where each colored wire lands -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+
+  <g transform="translate(30, 900)" font-size="12" fill="#eee">
+    <text x="0" y="0" font-size="14" font-weight="700" fill="#f0ad4e">Arduino → breadboard column</text>
+    <text x="0" y="24" fill="#d9534f">5 V pin        → col 1 top + rail</text>
+    <text x="0" y="42" fill="#666">3.3 V pin      → unused (single MPU, no AD0 jumper)</text>
+    <text x="0" y="60" fill="#888">GND pin        → col 63 bottom − rail</text>
+    <text x="0" y="78" fill="#7d5ffb">D2  (INT0)     → col 56  (A3144 OUT)</text>
+    <text x="0" y="96" fill="#7d5ffb">D3  (INT1)     → col 60  (YF-S201 signal)</text>
+    <text x="0" y="114" fill="#b1e04a">D6            → col 52  (DHT22 DATA)</text>
+
+    <text x="360" y="0" font-size="14" font-weight="700" fill="#f0ad4e">SPI + UART + I²C</text>
+    <text x="360" y="24" fill="#ffc040">D7  (CS1)     → col 29  (MAX6675 #1)</text>
+    <text x="360" y="42" fill="#ffc040">D8  (CS2)     → col 35  (MAX6675 #2)</text>
+    <text x="360" y="60" fill="#ffc040">D9  (CS3)     → col 41  (MAX6675 #3)</text>
+    <text x="360" y="78" fill="#40d0ff">D18 (TX1)     → PZEM RX (direct, cut cable) [crossed]</text>
+    <text x="360" y="96" fill="#40d0ff">D19 (RX1)     → PZEM TX (direct, cut cable) [crossed]</text>
+    <text x="360" y="114" fill="#f0ad4e">D20 (SDA)    → col 11  → col 20  daisy</text>
+
+    <text x="720" y="0" font-size="14" font-weight="700" fill="#f0ad4e">Analog + SPI shared</text>
+    <text x="720" y="24" fill="#62b3ea">D21 (SCL)     → col 10  → col 19  daisy</text>
+    <text x="720" y="42" fill="#5cb85c">D50 (MISO)    → col 30  → 36 → 42 daisy</text>
+    <text x="720" y="60" fill="#a3a3f7">D52 (SCK)     → col 28  → 34 → 40 daisy</text>
+    <text x="720" y="78" fill="#ffa270">A0            → col 45  (MAX9814 OUT)</text>
+    <text x="720" y="102" font-size="11" fill="#aaa">Also: c46 (MAX9814 GAIN) → GND rail. c52 → 10 kΩ → 5 V rail.</text>
+  </g>
+</svg>
+</div>
+
+<!-- ─────────────── 5 · The wiring order ─────────────── -->
+<h2>5 · Wire it in this exact order</h2>
+<p>The order below builds power-first, buses-second, signals-third — so any short shows up at the earliest, safest stage.</p>
+
+<ol class="steps">
+  <li><b>Prepare the tray.</b> Mount the Arduino Mega and the MB-102 breadboard on a single perfboard or foam tray, side by side. Every module you plug in tonight lives on this breadboard.</li>
+
+  <li><b>Single MPU (D-17).</b> Only ONE MPU6050 is used — the one bolted to the Support-A motor mount. AD0 is left floating so the default I²C address 0x68 is used. No jumper wire needed. The second MPU stays on the shelf as spare.</li>
+
+  <li><b>Plug all sensors into the breadboard at the columns shown in §3.</b> Sensors sit on rows a—e of the top block (perpendicular to the columns). Each module's leftmost pin lands at its "start" column from the table:
+    <ul style="font-size:12px; color:#bbb;">
+      <li>PZEM: <b>direct to Arduino</b> (cut cable, cols 3—6 free) · MPU at 8—15 · (cols 17—24 free — second MPU dropped)</li>
+      <li>MAX6675 #1 / #2 / #3 at 26—30 / 32—36 / 38—42</li>
+      <li>MAX9814 at 44—48 · DHT22 at 51—53 · A3144 at 55—57</li>
+      <li>YF-S201's three loose wires push into cols 59, 60, 61 (Red / Yellow / Black)</li>
+    </ul>
+  </li>
+
+  <li><b>Ground rail first.</b> Run ONE black wire from any Arduino <code>GND</code> pin to the breadboard's <b>bottom − rail</b>. This is the single ground reference for everything.</li>
+
+  <li><b>5 V rail second.</b> ONE red wire from Arduino <code>5V</code> → breadboard's <b>top + rail</b>.</li>
+
+  <li><b>Sensor VCC jumpers.</b> Short red wires from the top + rail down into each sensor VCC column: c3, c8, c17, c27, c33, c39, c47, c51, c55, c59.</li>
+
+  <li><b>Sensor GND jumpers.</b> Short black wires from the bottom − rail into each sensor GND column: c6, c9, c18, c26, c32, c38, c48, c53, c57, c61. <b>Do NOT jumper c46 (MAX9814 GAIN) to GND</b> — that selects 60 dB (max sensitivity, saturates on ambient). See the mic step below.</li>
+
+  <li><b>3.3 V pilot wire.</b> Not needed for the sensor stack — single MPU uses default 0x68, no AD0 jumper. (The 3.3 V pin can be left unused, or wired to any spare module that needs 3.3 V logic.)</li>
+
+  <li><b>I²C bus (SDA + SCL).</b> Two wires only — single MPU, no daisy jumper needed.
+    <ul style="font-size:12px; color:#bbb;">
+      <li>Arduino <code>D20 (SDA)</code> → col 11 (MPU SDA).</li>
+      <li>Arduino <code>D21 (SCL)</code> → col 10 (MPU SCL).</li>
+      <li>INA226 (i15 SDA, i16 SCL) shares this bus at address 0x40 — see step 19.</li>
+    </ul>
+  </li>
+
+  <li><b>Verify I²C now.</b> Power on the Arduino and upload the address scanner (see <code>ARDUINO_SETUP.md</code> §5). Serial Monitor should show <b>0x68</b> (MPU) and, once the INA226 is wired, <b>0x40</b>. Fix any address issue before adding more wires.</li>
+
+  <li><b>SPI bus for thermocouples.</b> Two shared wires + three unique CS wires + two daisy jumpers each.
+    <ul style="font-size:12px; color:#bbb;">
+      <li><code>D52 (SCK)</code> → col 28.  Daisy: <b>col 28 → col 34 → col 40</b>.</li>
+      <li><code>D50 (MISO)</code> → col 30.  Daisy: <b>col 30 → col 36 → col 42</b>.</li>
+      <li><code>D7 → col 29</code>, <code>D8 → col 35</code>, <code>D9 → col 41</code> (CS one per module).</li>
+    </ul>
+  </li>
+
+  <li><b>Serial1 UART for PZEM.</b> Direct wiring — the PZEM's cut cable has 4 male header pins that push straight into the Arduino sockets. No breadboard step: <code>PZEM VCC → Arduino 5V</code>, <code>PZEM GND → Arduino GND</code>, <code>PZEM RX → Arduino D18 (TX1)</code>, <code>PZEM TX → Arduino D19 (RX1)</code>. RX/TX must be <b>crossed</b> — not crossing them is why "PZEM reads NaN" is the number-one first-boot problem. <b>PZEM logic power (D-120): the PZEM's 5V comes from the Mega 5V pin, its GND is shared with the Mega GND, there is no USB-TTL adapter in the circuit, and there is never a second 5 V source (no USB wall adapter on the PZEM).</b></li>
+
+  <li><b>Interrupts.</b> Purple wires. <code>D2 → col 56</code> (A3144 OUT). <code>D3 → col 60</code> (YF-S201 signal).</li>
+
+  <li><b>DHT22 data + pull-up.</b> Lime wire from <code>D6 → col 52</code>. Then add a <b>10 kΩ resistor between col 52 and the top + rail</b> (same column). Missing pull-up = DHT22 always reads NaN.</li>
+
+  <li><b>Microphone.</b> Peach wire from <code>A0 → col 45</code> (MAX9814 OUT). <b>GAIN pin (col 46) → top + rail (5 V)</b> — this selects 40 dB (least amplification, correct for a rewound motor at ~1 m). Per the module silkscreen: GAIN→VDD = 40 dB, GAIN→GND = 50 dB, GAIN floating = 60 dB (saturates on ambient). Leave the AR pin (col 44) floating. Output: 2 Vpp riding on a 1.25 V DC bias.</li>
+
+  <li><b>PZEM mains side.</b> With the USB cable unplugged, wire the AC side of the PZEM into L/N of the motor mains. Loop the <b>live wire 7 or 8 times</b> through the CT donut before terminating on the motor terminal block. Note the loop count — the software's calibration section needs it.</li>
+
+  <li><b>Continuity check with multimeter, everything unplugged:</b>
+    <ul style="font-size:12px; color:#bbb;">
+      <li>top + rail ↔ bottom − rail: no continuity (no short).</li>
+      <li>Every sensor VCC column ↔ Arduino <code>5V</code>: continuity.</li>
+      <li>Every sensor GND column ↔ Arduino <code>GND</code>: continuity.</li>
+      <li><code>D18</code> ↔ PZEM RX-lead: continuity (through the cut cable, direct — nothing on the breadboard between them). <code>D19</code> ↔ PZEM TX-lead: continuity.</li>
+    </ul>
+  </li>
+
+  <li><b>Plug the USB cable</b> into the laptop. Upload the firmware. Open Serial Monitor at 250 000 baud. Confirm you see the <code>V,...</code> and <code>S,...</code> streams. Then close Serial Monitor and run <code>bash setup_and_run.sh --port /dev/ttyACM0</code>.</li>
+
+  <li><b>INA226 automated winding-R (optional add-on).</b> Only for motors that arrive fully disconnected from mains — the operator disconnects both leads before running R_meas.
+    <ul style="font-size:12px; color:#bbb;">
+      <li>Plug the INA226 into the <b>bottom half</b> of the breadboard, row <b>i</b>, at columns <b>13–20</b>. Actual 8-pin order on your module:  <code>VCC · GND · SDA · SCL · ALE · USB · IN− · IN+</code>.</li>
+      <li><b>i13 = VCC</b> → jumper to bottom + rail (5 V).</li>
+      <li><b>i14 = GND</b> → jumper to bottom − rail (GND).</li>
+      <li><b>i15 = SDA</b> → jumper across to top c11 (shares I²C SDA with the MPU). INA226 answers at 0x40 — no address conflict.</li>
+      <li><b>i16 = SCL</b> → jumper across to top c10 (shares I²C SCL).</li>
+      <li><b>i17 = ALE</b> → leave floating (alert-output pin, unused).</li>
+      <li><b>i18 = USB</b> → leave floating (spare pad on the module, unused).</li>
+      <li><b>i19 = IN−</b> → jumper to the <b>5 V relay COM screw terminal</b> (step 20).</li>
+      <li><b>i20 = IN+</b> → put a <b>100 Ω 1 W resistor</b> between i20 and the top + rail. This is the current limiter.</li>
+    </ul>
+  </li>
+
+  <li><b>5 V relay (INA226 test-circuit isolation).</b>  Plug order — because no male-to-male jumpers were available, the VCC/GND pins go straight into the power rails; only the IN pin needs a signal jumper.
+    <ul style="font-size:12px; color:#bbb;">
+      <li><b>VCC pin</b> → plug DIRECTLY into any hole on the bottom + rail (5 V).</li>
+      <li><b>GND pin</b> → plug DIRECTLY into any hole on the bottom − rail (GND). On the MB-102 the − rail is the row immediately adjacent to the + rail, so the two module pins straddle both rails naturally.</li>
+      <li><b>IN pin</b> → the only pin that goes on the tie-strip grid.  Column <b>i24</b> is the reference column shown in the diagram; jumper from i24 across to Arduino <code>D23</code>.</li>
+      <li>Screw terminals: <b>COM</b> ← INA226 <b>i19 (IN−)</b>. <b>NO</b> → alligator clip lead A → motor winding.</li>
+      <li>Alligator clip lead B → any convenient bottom-half GND column → GND rail (winding return path).</li>
+      <li>The relay stays OPEN by default (INA226 isolated from the winding). The software closes it only for the 3-second read, then opens it again.</li>
+    </ul>
+  </li>
+
+  <li><b>SSR-25DA (motor mains switching) — DANGER, MAINS VOLTAGE.</b>
+    <ul style="font-size:12px; color:#bbb;">
+      <li>Mount the SSR-25DA on a heatsink inside an enclosed junction box next to the workshop panel — NOT on the breadboard.</li>
+      <li>DC control side: <b>+</b> → Arduino <b>D22</b> (via a jumper from any bottom-half column, say c26-f). <b>−</b> → GND.</li>
+      <li>AC output side: wire it in-line with the motor's LIVE wire. Add a <b>fuse before the SSR</b> rated for the motor's full-load current + 25 %. Neutral wire runs straight through, uncut.</li>
+      <li>Confirm the workshop panel breaker is still upstream of the SSR — it is the primary safety cut. The SSR is for software TIMING only.</li>
+      <li>Test with a load lamp before hooking a motor: run the app in simulator mode, click "Start no-load"; the lamp should light. "Stop" → lamp goes dark.</li>
+    </ul>
+  </li>
+</ol>
+
+<div class="callout danger">
+  <b>⚠ SSR does not isolate.</b> When the app commands "OFF", only the LIVE wire is broken. The winding is still tied to neutral through the mains circuit. Before ANY hands-on step (PI test, INA226 R, cap swap, rewind inspection): (1) OPEN the workshop panel breaker, (2) verify with a multimeter across L-N at the motor terminals reads 0 V, (3) then touch.
+</div>
+
+<!-- ─────────────── 6 · Megohmmeter safety ─────────────── -->
+<h2>6 · Megohmmeter (Meco-G) — sensor-safety protocol for the PI test</h2>
+<div class="callout danger">
+  <b>⚠  Non-negotiable.</b> 500 V DC on the winding will destroy any sensor
+  whose ground path touches the motor housing. A K-thermocouple probe
+  clipped to the motor case = a fried MAX6675 in one pulse.
+</div>
+<ol class="steps">
+  <li>Kill mains at the workshop switch. Rig should be dead-cold before you unclip anything.</li>
+  <li>Unclip the three K-thermocouple probes from the motor housing. Leave the MAX6675 boards on the breadboard — only the probe tips move.</li>
+  <li>Unplug the PZEM AC leads at the motor terminal block. Leave the PZEM logic side alone.</li>
+  <li>MPU6050 stays bolted to the Support-A mount (mechanical only, no electrical path to the winding).</li>
+  <li>Clip the Meco-G leads to the winding terminals. Set <b>500 V DC</b>.</li>
+  <li>Press TEST when the software says "start countdown". Read the meter at 1 min and again at 10 min.</li>
+  <li>Release TEST, wait 30 s to discharge, unclip.</li>
+  <li>Reconnect thermocouples and PZEM. Click "PI complete" in the app.</li>
+</ol>
+
+</body>
+</html>
